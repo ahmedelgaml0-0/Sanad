@@ -1,4 +1,5 @@
 import { Schema, model, type InferSchemaType, type Types } from "mongoose";
+import { AVATARS } from "./avatars";
 
 const userSchema = new Schema(
   {
@@ -11,7 +12,15 @@ const userSchema = new Schema(
     passwordHash: { type: String, select: false },
     // Google's stable id for the person ("sub"); unlike the email, it never changes.
     googleId: { type: String },
-    avatarUrl: { type: String },
+    // Unset until the person picks one; see defaultAvatarFor.
+    avatar: { type: String, enum: AVATARS },
+    bio: { type: String, trim: true, maxlength: 160, default: "" },
+    // "Living with" tags the person chose to show. Health information, so it's only ever what they typed.
+    conditions: { type: [String], default: [] },
+    // Circle names reveal conditions, so people decide whether others see them.
+    showCircles: { type: Boolean, default: true },
+    // The person's IANA time zone (e.g. "Africa/Cairo"), so "today" means their today. Updated on each check-in.
+    timeZone: { type: String, default: "UTC" },
     isDemo: { type: Boolean, required: true, default: false },
     // Demo users only: the TTL index below deletes the user once this passes.
     expiresAt: { type: Date },

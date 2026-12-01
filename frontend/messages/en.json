@@ -312,6 +312,70 @@
       "sending": "Sending…",
       "resendIn": "Send again in {seconds}s",
       "sent": "Sent. Check your inbox."
+    },
+    "profile": {
+      "metaTitle": "Your profile",
+      "joined": "Joined {date}",
+      "livingWith": "Living with",
+      "editProfile": "Edit profile",
+      "noBio": "Add a few words about yourself",
+      "addBio": "Add bio",
+      "checkIns": {
+        "title": "Your check-ins",
+        "privacy": "Only you can see this",
+        "from": "30 days ago",
+        "today": "Today",
+        "listLabel": "Your moods over the last 30 days",
+        "noCheckIn": "no check-in",
+        "empty": "Your mood check-ins will appear here."
+      },
+      "circles": {
+        "own": "Your circles",
+        "other": "Circles",
+        "visible": "Visible to others",
+        "emptyOwn": "You haven't joined a circle yet",
+        "emptyOther": "{name} hasn't joined a circle yet.",
+        "discover": "Discover circles"
+      },
+      "stories": {
+        "own": "Your stories",
+        "other": "Stories by {name}",
+        "emptyOwn": "When you share a story, it will live here.",
+        "emptyOther": "{name} hasn't shared a story yet."
+      },
+      "edit": {
+        "title": "Edit profile",
+        "penName": "Pen name",
+        "bio": "About you",
+        "bioHint": "{count}/160",
+        "bioPlaceholder": "A few words others will see on your profile",
+        "conditions": "Living with",
+        "conditionsHint": "Only add what you're comfortable sharing. Up to 3.",
+        "conditionPlaceholder": "e.g. Crohn's",
+        "addCondition": "Add",
+        "removeCondition": "Remove {name}",
+        "avatar": "Choose your avatar",
+        "avatars": {
+          "sprout": "Sprout",
+          "fern": "Fern",
+          "lavender": "Lavender",
+          "buttercup": "Buttercup",
+          "olive": "Olive",
+          "daisy": "Daisy",
+          "eucalyptus": "Eucalyptus",
+          "blossom": "Blossom"
+        },
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "bioTooLong": "Keep it to 160 characters.",
+        "conditionLength": "Each one is 2 to 30 characters."
+      },
+      "notFound": {
+        "title": "This profile isn't here",
+        "text": "It may have been a demo account that has ended, or the link is wrong.",
+        "back": "Back home"
+      }
     }
   }
 }

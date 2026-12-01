@@ -24,6 +24,8 @@ export const routes = {
   notifications: "/notifications",
   saved: "/saved",
   profile: "/profile",
+  // Someone else's profile.
+  user: (id: string) => `/u/${id}`,
   settings: "/settings",
   about: "/about",
   terms: "/terms",

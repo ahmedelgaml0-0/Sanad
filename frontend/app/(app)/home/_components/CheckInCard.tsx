@@ -7,18 +7,19 @@ import { Button } from "@/components/ui/Button";
 import { FormAlert } from "@/components/ui/FormAlert";
 import { MoodFace } from "@/components/ui/MoodFace";
 import { useSaveCheckIn } from "@/hooks/checkins/useSaveCheckIn";
-import { MOODS, type Mood } from "@/types/checkin";
+import { MOODS, type CheckIn, type Mood } from "@/types/checkin";
 
 const NOTE_MAX = 500;
 
-export function CheckInCard() {
+// initial: today's check-in from the server, so a saved mood stays saved after a reload.
+export function CheckInCard({ initial }: { initial: CheckIn | null }) {
   const t = useTranslations("app.checkIn");
   const tErrors = useTranslations("auth.errors");
   const { save, loading, errorKey } = useSaveCheckIn();
-  const [mood, setMood] = useState<Mood | null>(null);
-  const [note, setNote] = useState("");
+  const [mood, setMood] = useState<Mood | null>(initial?.mood ?? null);
+  const [note, setNote] = useState(initial?.note ?? "");
   const [needsMood, setNeedsMood] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState(initial !== null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

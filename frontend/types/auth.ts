@@ -1,9 +1,11 @@
 // What the API returns about the signed-in person. Never includes the password or email of others.
+import type { AvatarKey } from "@/lib/avatars";
+
 export type AuthUser = {
   id: string;
   penName: string;
   email: string | null; // null for demo accounts
-  avatarUrl: string | null;
+  avatar: AvatarKey;
   isDemo: boolean;
   emailVerified: boolean;
 };

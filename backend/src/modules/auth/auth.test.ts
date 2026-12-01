@@ -26,7 +26,7 @@ describe("POST /auth/sign-up", () => {
       id: res.body.user.id,
       penName: "Maya",
       email: "maya@example.com",
-      avatarUrl: null,
+      avatar: res.body.user.avatar,
       isDemo: false,
       emailVerified: false,
     });

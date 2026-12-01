@@ -4,6 +4,8 @@ import cookieParser from "cookie-parser";
 import { env } from "./config/env";
 import { errorHandler, notFound } from "./middleware/errorHandler";
 import { authRoutes } from "./modules/auth/auth.routes";
+import { checkInRoutes } from "./modules/checkins/checkins.routes";
+import { profileRoutes } from "./modules/profile/profile.routes";
 
 export const app = express();
 
@@ -20,6 +22,8 @@ app.get("/api/v1/health", (_req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/checkins", checkInRoutes);
+app.use("/api/v1", profileRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

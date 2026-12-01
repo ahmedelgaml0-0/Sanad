@@ -14,5 +14,5 @@ export function proxy(request: NextRequest) {
 
 // Every signed-in page goes here as it's built.
 export const config = {
-  matcher: ["/home/:path*"],
+  matcher: ["/home/:path*", "/profile/:path*", "/u/:path*"],
 };

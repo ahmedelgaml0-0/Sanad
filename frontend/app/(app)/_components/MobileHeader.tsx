@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Bell } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/ui/Avatar";
+import { avatarSrc } from "@/lib/avatars";
 import { Logo } from "@/components/ui/Logo";
 import { routes } from "@/lib/routes";
 import type { AuthUser } from "@/types/auth";
@@ -24,7 +25,7 @@ export async function MobileHeader({ user, badges }: { user: AuthUser; badges: N
           </span>
         </Link>
         <Link href={routes.profile} className="grid size-11 place-items-center rounded-full">
-          <Avatar name={user.penName} src={user.avatarUrl} size={34} className="text-xs" />
+          <Avatar name={user.penName} src={avatarSrc(user.avatar)} size={34} className="text-xs" />
           <span className="sr-only">{t("profile")}</span>
         </Link>
       </div>

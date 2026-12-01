@@ -1,6 +1,7 @@
 import { randomInt } from "node:crypto";
 import argon2 from "argon2";
 import type { UserRecord } from "../users/user.model";
+import { defaultAvatarFor, type AvatarKey } from "../users/avatars";
 import * as repo from "./auth.repository";
 import { invalidCredentials, unauthenticated } from "./auth.errors";
 import { signSessionToken, verifySessionToken, type SessionClaims } from "./auth.tokens";
@@ -17,7 +18,7 @@ export type AuthUser = {
   id: string;
   penName: string;
   email: string | null;
-  avatarUrl: string | null;
+  avatar: AvatarKey;
   isDemo: boolean;
   // Lets the frontend show the "confirm your email" banner.
   emailVerified: boolean;
@@ -30,7 +31,7 @@ export function toAuthUser(user: UserRecord): AuthUser {
     id: user._id.toString(),
     penName: user.penName,
     email: user.email ?? null,
-    avatarUrl: user.avatarUrl ?? null,
+    avatar: (user.avatar as AvatarKey | undefined) ?? defaultAvatarFor(user._id),
     isDemo: user.isDemo,
     emailVerified: Boolean(user.emailVerifiedAt),
   };

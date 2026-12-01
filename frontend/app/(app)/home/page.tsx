@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { LeafDecor } from "@/components/ui/LeafDecor";
 import { requireUser } from "@/lib/api/auth.server";
+import { getTodayCheckIn } from "@/lib/api/checkins.server";
 import { getCirclePeers, getHomeFeed, getSuggestedCircles } from "@/lib/api/home";
 import { routes } from "@/lib/routes";
 import { PageContainer } from "../_components/PageContainer";
@@ -24,10 +25,11 @@ export default async function HomePage() {
   // The session is read first; that makes this page per-request, so "now" is the request's time, not build time.
   const user = await requireUser();
   const now = new Date();
-  const [feed, circles, peers, t] = await Promise.all([
+  const [feed, circles, peers, todayCheckIn, t] = await Promise.all([
     getHomeFeed(now),
     getSuggestedCircles(),
     getCirclePeers(),
+    getTodayCheckIn(),
     getTranslations("app"),
   ]);
 
@@ -38,7 +40,7 @@ export default async function HomePage() {
           <Greeting penName={user.penName} />
           <LeafDecor variant="right" className="-top-10 end-6 -z-10 w-28 opacity-40" />
         </div>
-        <CheckInCard />
+        <CheckInCard initial={todayCheckIn} />
         <Composer user={user} />
 
         <section aria-labelledby="feed-title" className="flex flex-col gap-4 pt-3">

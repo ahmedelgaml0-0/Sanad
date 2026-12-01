@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Bell, BookOpen, Bookmark, House, MessageCircle, Search, Settings, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/ui/Avatar";
+import { avatarSrc } from "@/lib/avatars";
 import { LogoMark } from "@/components/ui/Logo";
 import { routes } from "@/lib/routes";
 import type { AuthUser } from "@/types/auth";
@@ -54,7 +55,7 @@ export async function Sidebar({ user, badges }: { user: AuthUser; badges: NavBad
       </ul>
 
       <ul className="mt-auto flex flex-col gap-1.5">
-        <li><RailLink href={routes.profile} label={t("profile")} icon={<Avatar name={user.penName} src={user.avatarUrl} size={28} className="text-[10px]" />} /></li>
+        <li><RailLink href={routes.profile} label={t("profile")} icon={<Avatar name={user.penName} src={avatarSrc(user.avatar)} size={28} className="text-[10px]" />} /></li>
         <li><RailLink href={routes.settings} label={t("settings")} icon={<Settings aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
         <li><SignOutButton label={t("signOut")} loadingLabel={t("signingOut")} /></li>
       </ul>
