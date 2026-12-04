@@ -1,7 +1,9 @@
 import type { FeedStory } from "@/types/story";
-import type { CirclePeer, CircleSuggestion } from "@/types/community";
+import type { Circle } from "@/types/circle";
+import type { CirclePeer } from "@/types/community";
 import type { NavBadges } from "@/types/nav";
-import { circlePeersMock, homeFeedMock, navBadgesMock, suggestedCirclesMock } from "./mocks/home";
+import { listCircles } from "./circles.server";
+import { circlePeersMock, homeFeedMock, navBadgesMock } from "./mocks/home";
 
 // Personal data: different for every person, so never cached (unlike the landing page's data).
 // When the endpoints exist, these call the API server-side with the forwarded session cookie, like getCurrentUser.
@@ -11,9 +13,11 @@ export async function getHomeFeed(now: Date): Promise<FeedStory[]> {
   return homeFeedMock(now.getTime());
 }
 
-export async function getSuggestedCircles(): Promise<CircleSuggestion[]> {
-  // Later: GET /circles/suggested
-  return suggestedCirclesMock;
+const SUGGESTIONS = 3;
+
+// Real data: the circles you haven't joined yet, in catalog order.
+export async function getSuggestedCircles(): Promise<Circle[]> {
+  return (await listCircles()).filter((circle) => !circle.joined).slice(0, SUGGESTIONS);
 }
 
 export async function getCirclePeers(): Promise<CirclePeer[]> {

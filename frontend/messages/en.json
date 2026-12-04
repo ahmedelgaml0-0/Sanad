@@ -9,7 +9,8 @@
     "join": "Join the community",
     "tryDemo": "Try the demo",
     "signIn": "Sign in",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "dismiss": "Dismiss"
   },
   "landing": {
     "nav": {
@@ -301,9 +302,7 @@
     "discover": {
       "title": "Discover circles",
       "seeAll": "See all",
-      "members": "{count, plural, one {{formatted} member} other {{formatted} members}}",
-      "join": "Join",
-      "joined": "Joined"
+      "members": "{count, plural, one {{formatted} member} other {{formatted} members}}"
     },
     "disclaimer": "Peer support, not medical advice.",
     "verifyBanner": {
@@ -377,5 +376,114 @@
         "back": "Back home"
       }
     }
+  },
+  "circles": {
+    "metaTitle": "Circles",
+    "title": "Circles",
+    "subtitle": "Find people who know what it’s like.",
+    "yours": "Your circles",
+    "all": "All circles",
+    "noneYet": "You haven’t joined a circle yet. Start with one that feels close to you.",
+    "members": "{count, plural, one {{formatted} member} other {{formatted} members}}",
+    "join": "Join",
+    "joined": "Joined",
+    "joinCircle": "Join circle",
+    "joining": "Joining…",
+    "joinSanad": "Join Sanad to take part",
+    "joinedToast": "You joined {name}",
+    "leftToast": "You left {name}",
+    "membership": "Membership options for {name}",
+    "leave": "Leave circle",
+    "leaveTitle": "Leave {name}?",
+    "leaveBody": "Your posts stay in the circle.",
+    "leaveConfirm": "Leave",
+    "leaving": "Leaving…",
+    "cancel": "Cancel",
+    "error": "That didn’t go through. Please try again.",
+    "about": "About",
+    "items": {
+      "migraine": {
+        "name": "Living with Migraine",
+        "tagline": "Understand it, share what helps, feel less alone.",
+        "about": "A supportive space for people living with migraine to share experiences, practical ideas and day-to-day life."
+      },
+      "chronic-pain": {
+        "name": "Chronic Pain",
+        "tagline": "Share the everyday things with people who understand.",
+        "about": "A space for people living with long-term pain to talk about the hard days, the good ones, and what helps in between."
+      },
+      "chronic-fatigue": {
+        "name": "Chronic Fatigue",
+        "tagline": "Find support, one small step at a time.",
+        "about": "For people living with ME/CFS: pacing, rest, brain fog, and being understood when energy runs low."
+      },
+      "crohns-ibd": {
+        "name": "Crohn’s & IBD",
+        "tagline": "Daily life, flare-ups and the calm in between.",
+        "about": "For people living with Crohn’s, colitis and other IBD, sharing both the practical and the personal."
+      }
+    },
+    "tabs": {
+      "label": "Circle sections",
+      "guide": "Guide",
+      "posts": "Posts",
+      "locked": "members only"
+    },
+    "aside": {
+      "aboutTitle": "About this circle",
+      "readGuide": "Read the guide",
+      "guidelinesTitle": "Circle guidelines",
+      "kind": "Be kind",
+      "experience": "Share experience, not medical advice",
+      "private": "Please keep what’s shared here private",
+      "fromGuide": "From the guide"
+    },
+    "posts": {
+      "lockedTitle": "A space for circle members",
+      "lockedBody": "Posts are shared only with members, to keep them safe.",
+      "soonTitle": "No posts yet",
+      "soonBody": "Posts open here very soon. Until then, the guide is here for you."
+    },
+    "guide": {
+      "welcome": "New here? Start with the guide, about {minutes} minutes.",
+      "readTime": "{minutes} min read",
+      "updated": "Updated {date}",
+      "sourcesBelow": "Sources below",
+      "disclaimer": "This guide is for understanding, not diagnosis. Your doctor knows your case.",
+      "onThisPage": "On this page",
+      "sections": {
+        "whatItIs": "What it is",
+        "howItWorks": "How it works",
+        "experiences": "Common experiences",
+        "dailyLife": "Living with it day to day",
+        "myths": "Myths vs facts",
+        "doctor": "When to see a doctor",
+        "sources": "Sources"
+      },
+      "myth": "Myth",
+      "fact": "Fact",
+      "doctorSoon": "Book an appointment if",
+      "doctorUrgent": "Don’t wait",
+      "others": "How others handle this",
+      "othersStory": "A member’s story",
+      "othersQuestion": "A question from the circle",
+      "othersTip": "An everyday tip",
+      "othersLockedMember": "Join the circle to read member posts.",
+      "othersLockedVisitor": "Join Sanad to read member posts.",
+      "seeMore": "See more in Posts",
+      "closingTitle": "You’re not alone in this.",
+      "closingBody": "Join the circle to share what helps and ask what you’re wondering.",
+      "closingBodyVisitor": "Join Sanad to find your circle and share your experience."
+    },
+    "notFound": {
+      "title": "We couldn’t find that circle",
+      "body": "It may have moved. Here are all the circles.",
+      "cta": "See all circles"
+    },
+    "public": {
+      "signIn": "Sign in",
+      "join": "Join Sanad"
+    },
+    "disclaimer": "Peer support, not medical advice."
   }
 }

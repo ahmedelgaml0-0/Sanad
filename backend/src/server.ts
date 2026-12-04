@@ -3,6 +3,7 @@ import { Server } from "socket.io";
 import { app } from "./app";
 import { env } from "./config/env";
 import { connectDB, disconnectDB } from "./config/db";
+import { syncCatalog } from "./modules/circles/circles.repository";
 
 // Express and Socket.IO share one HTTP server, so one port serves both.
 const httpServer = http.createServer(app);
@@ -17,6 +18,8 @@ io.on("connection", (socket) => {
 
 async function start() {
   await connectDB();
+  // The shipped circles must exist before anyone can join one.
+  await syncCatalog();
   httpServer.listen(env.PORT, () => {
     console.log(`API running on http://localhost:${env.PORT}`);
   });

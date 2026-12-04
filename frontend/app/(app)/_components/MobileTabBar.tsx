@@ -17,7 +17,7 @@ export async function MobileTabBar({ badges }: { badges: NavBadges }) {
       className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 items-center border-t border-border bg-surface px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
     >
       <TabLink href={routes.app} label={t("home")} icon={<House aria-hidden="true" className={icon} strokeWidth={1.75} />} />
-      <TabLink href={routes.communities} label={t("circles")} icon={<Users aria-hidden="true" className={icon} strokeWidth={1.75} />} />
+      <TabLink href={routes.circles} label={t("circles")} icon={<Users aria-hidden="true" className={icon} strokeWidth={1.75} />} />
       <Link
         href={routes.newStory}
         className="mx-auto grid size-13 place-items-center rounded-full bg-primary-solid text-on-solid shadow-card hover:bg-primary-hover"

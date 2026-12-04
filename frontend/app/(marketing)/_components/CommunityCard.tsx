@@ -28,7 +28,7 @@ export async function CommunityCard({ community }: { community: CommunityPreview
         </p>
 
         <Link
-          href={routes.community(community.slug)}
+          href={routes.circle(community.slug)}
           aria-label={t("exploreLabel", { name: community.name })}
           className="mt-auto inline-flex min-h-11 items-center gap-2 font-semibold text-ink after:absolute after:inset-0 after:content-[''] hover:text-primary-solid"
         >

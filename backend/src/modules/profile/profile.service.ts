@@ -1,11 +1,12 @@
+import { slugsOf } from "../circles/circles.service";
 import { defaultAvatarFor, type AvatarKey } from "../users/avatars";
 import type { UserRecord } from "../users/user.model";
 import { profileNotFound } from "./profile.errors";
 import * as repo from "./profile.repository";
 import type { UpdateProfileInput } from "./profile.validation";
 
-// Will hold { id, slug, name } once circles exist; empty until then.
-type CircleChip = { id: string; slug: string; name: string };
+// Just the slug: the circle's name is the frontend's to show (and translate).
+type CircleChip = { slug: string };
 
 // What anyone signed in may see. Built field by field (never by spreading the user), so email, sessions,
 // time zone or check-ins can't leak into another person's view by accident.
@@ -24,11 +25,9 @@ export type PublicProfile = {
 
 export type OwnProfile = PublicProfile & { showCircles: boolean };
 
-function circlesOf(_user: UserRecord): CircleChip[] {
-  return []; // Circles module not built yet.
-}
-
-function toPublic(user: UserRecord, isMe: boolean): PublicProfile {
+async function toPublic(user: UserRecord, isMe: boolean): Promise<PublicProfile> {
+  // You always see your own circles; others see them only if you allow it.
+  const showCircles = isMe || user.showCircles !== false;
   return {
     id: user._id.toString(),
     penName: user.penName,
@@ -38,13 +37,12 @@ function toPublic(user: UserRecord, isMe: boolean): PublicProfile {
     joinedAt: (user.createdAt as Date).toISOString(),
     isDemo: user.isDemo,
     isMe,
-    // You always see your own circles; others see them only if you allow it.
-    circles: isMe || user.showCircles !== false ? circlesOf(user) : null,
+    circles: showCircles ? await slugsOf(user._id) : null,
   };
 }
 
-function toOwn(user: UserRecord): OwnProfile {
-  return { ...toPublic(user, true), showCircles: user.showCircles !== false };
+async function toOwn(user: UserRecord): Promise<OwnProfile> {
+  return { ...(await toPublic(user, true)), showCircles: user.showCircles !== false };
 }
 
 export async function getMyProfile(userId: string): Promise<OwnProfile> {

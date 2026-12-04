@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import type { AuthUser } from "@/types/auth";
 import { getTranslations } from "next-intl/server";
 import { LeafDecor } from "@/components/ui/LeafDecor";
-import { requireUser } from "@/lib/api/auth.server";
+import { Toaster } from "@/components/ui/Toaster";
 import { getNavBadges } from "@/lib/api/home";
 import { DemoBanner } from "./DemoBanner";
 import { VerifyEmailBanner } from "./VerifyEmailBanner";
@@ -9,8 +10,9 @@ import { MobileHeader } from "./MobileHeader";
 import { MobileTabBar } from "./MobileTabBar";
 import { Sidebar } from "./Sidebar";
 
-export async function AppShell({ children }: { children: ReactNode }) {
-  const [user, badges, t] = await Promise.all([requireUser(), getNavBadges(), getTranslations("common")]);
+// Takes the user rather than fetching it, so pages open to visitors (a circle's guide) can use it for members too.
+export async function AppShell({ user, children }: { user: AuthUser; children: ReactNode }) {
+  const [badges, t] = await Promise.all([getNavBadges(), getTranslations("common")]);
 
   return (
     // --app-gap: the space between the rail and the content. Phones have no rail, so it's plain page padding there.
@@ -35,6 +37,7 @@ export async function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       <MobileTabBar badges={badges} />
+      <Toaster />
 
       {/* Decorative sprigs in the bottom corners, behind everything; wide screens only. */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 hidden xl:block">

@@ -58,9 +58,9 @@ export const featuredCommunitiesMock: CommunityPreview[] = [
   },
   {
     id: "c3",
-    slug: "mental-wellbeing",
-    name: "Mental Wellbeing",
-    description: "A kind, understanding space to talk about the emotional side of living with a chronic condition.",
+    slug: "migraine",
+    name: "Living with Migraine",
+    description: "Understand it, share what helps, and feel less alone with people who know the dark-room days.",
     memberCount: 3100,
     onlineCount: 87,
     illustrationUrl: "/images/landing/community-wellbeing.webp",

@@ -1,5 +1,5 @@
 import type { FeedStory } from "@/types/story";
-import type { CirclePeer, CircleSuggestion } from "@/types/community";
+import type { CirclePeer } from "@/types/community";
 import type { NavBadges } from "@/types/nav";
 
 // Stand-in data until the feed, circles and presence endpoints exist. Delete this file once they do.
@@ -40,7 +40,7 @@ export function homeFeedMock(now: number): FeedStory[] {
       excerpt: "Rest used to feel like giving up. Slowly I’m learning it’s part of looking after myself, and that some days, enough is just enough.",
       createdAt: hoursAgo(now, 6),
       author: { penName: "Lina", avatarUrl: "/images/landing/avatar-3.webp" },
-      circle: { name: "Mental Wellbeing", slug: "mental-wellbeing" },
+      circle: { name: "Living with Migraine", slug: "migraine" },
       imageUrl: null,
       reactions: { relate: 17, support: 22 },
       commentCount: 0,
@@ -48,12 +48,6 @@ export function homeFeedMock(now: number): FeedStory[] {
     },
   ];
 }
-
-export const suggestedCirclesMock: CircleSuggestion[] = [
-  { id: "c1", slug: "chronic-pain", name: "Chronic Pain", memberCount: 1800, illustrationUrl: "/images/landing/community-chronic-pain.webp" },
-  { id: "c4", slug: "autoimmune-support", name: "Autoimmune Support", memberCount: 1500, illustrationUrl: "/images/landing/community-wellbeing.webp" },
-  { id: "c5", slug: "nutrition-lifestyle", name: "Nutrition & Lifestyle", memberCount: 1200, illustrationUrl: "/images/landing/community-crohns.webp" },
-];
 
 export const circlePeersMock: CirclePeer[] = [
   { penName: "Maya", avatarUrl: "/images/landing/avatar-1.webp" },

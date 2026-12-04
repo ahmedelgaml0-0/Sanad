@@ -24,7 +24,7 @@ export async function NotAloneCard({ peers }: { peers: CirclePeer[] }) {
               <Avatar key={peer.penName} name={peer.penName} src={peer.avatarUrl} size={32} className="text-[10px] ring-2 ring-sage-tint" />
             ))}
           </div>
-          <Link href={routes.communities} className="grid size-9 place-items-center rounded-full bg-surface text-ink hover:bg-background">
+          <Link href={routes.circles} className="grid size-9 place-items-center rounded-full bg-surface text-ink hover:bg-background">
             <DirectionalArrow />
             <span className="sr-only">{t("cta")}</span>
           </Link>

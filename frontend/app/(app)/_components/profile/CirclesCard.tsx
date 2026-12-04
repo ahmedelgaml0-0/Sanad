@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { CircleIcon } from "@/components/circles/CircleIcon";
 import { routes } from "@/lib/routes";
 import type { CircleChip } from "@/types/profile";
 import { CirclesVisibilitySwitch } from "./CirclesVisibilitySwitch";
@@ -12,7 +13,7 @@ type CirclesCardProps = {
 };
 
 export async function CirclesCard({ circles, name, showCircles }: CirclesCardProps) {
-  const t = await getTranslations("app.profile.circles");
+  const [t, tc] = await Promise.all([getTranslations("app.profile.circles"), getTranslations("circles")]);
   const own = showCircles !== undefined;
 
   return (
@@ -28,9 +29,10 @@ export async function CirclesCard({ circles, name, showCircles }: CirclesCardPro
       {circles.length > 0 ? (
         <ul className="mt-4 flex flex-wrap gap-3">
           {circles.map((circle) => (
-            <li key={circle.id}>
-              <Link href={routes.community(circle.slug)} className="inline-flex min-h-11 items-center rounded-full bg-cream px-5 text-[15px] text-ink hover:bg-sage-tint">
-                {circle.name}
+            <li key={circle.slug}>
+              <Link href={routes.circle(circle.slug)} className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-cream ps-1.5 pe-5 text-[15px] text-ink hover:bg-sage-tint">
+                <CircleIcon slug={circle.slug} size={32} />
+                {tc(`items.${circle.slug}.name`)}
               </Link>
             </li>
           ))}
@@ -38,7 +40,7 @@ export async function CirclesCard({ circles, name, showCircles }: CirclesCardPro
       ) : own ? (
         <div className="mt-3 flex flex-col items-start gap-4">
           <p className="text-[17px]">{t("emptyOwn")}</p>
-          <Link href={routes.communities} className="inline-flex min-h-11 items-center rounded-full bg-sage-tint px-6 font-bold text-forest hover:bg-cream">
+          <Link href={routes.circles} className="inline-flex min-h-11 items-center rounded-full bg-sage-tint px-6 font-bold text-forest hover:bg-cream">
             {t("discover")}
           </Link>
         </div>

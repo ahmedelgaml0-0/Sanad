@@ -33,7 +33,7 @@ export async function Sidebar({ user, badges }: { user: AuthUser; badges: NavBad
       <ul className="flex flex-col gap-1.5">
         <li><RailLink href={routes.app} label={t("home")} icon={<House aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
         <li><RailLink href={routes.search} label={t("search")} icon={<Search aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
-        <li><RailLink href={routes.communities} label={t("circles")} icon={<Users aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
+        <li><RailLink href={routes.circles} label={t("circles")} icon={<Users aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
         <li><RailLink href={routes.stories} label={t("stories")} icon={<BookOpen aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
         <li>
           <RailLink

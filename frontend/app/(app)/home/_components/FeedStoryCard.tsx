@@ -25,7 +25,7 @@ export async function FeedStoryCard({ story, now }: { story: FeedStory; now: Dat
                 circleName: story.circle.name,
                 time: (chunks) => <time dateTime={story.createdAt}>{chunks}</time>,
                 circle: (chunks) => (
-                  <Link href={routes.community(story.circle.slug)} className="hover:text-ink hover:underline">
+                  <Link href={routes.circle(story.circle.slug)} className="hover:text-ink hover:underline">
                     {chunks}
                   </Link>
                 ),

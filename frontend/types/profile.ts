@@ -1,6 +1,8 @@
 import type { AvatarKey } from "@/lib/avatars";
+import type { CircleSlug } from "@/lib/circles";
 
-export type CircleChip = { id: string; slug: string; name: string };
+// Only the slug: the name comes from messages, so it reads right in every language.
+export type CircleChip = { slug: CircleSlug };
 
 // What the API returns for any profile. circles is null when the person hid them.
 export type PublicProfile = {

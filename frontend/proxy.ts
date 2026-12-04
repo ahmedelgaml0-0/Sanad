@@ -14,5 +14,6 @@ export function proxy(request: NextRequest) {
 
 // Every signed-in page goes here as it's built.
 export const config = {
-  matcher: ["/home/:path*", "/profile/:path*", "/u/:path*"],
+  // "/circles" exactly: the list is for members, but /circles/<slug> (a guide) is open to everyone.
+  matcher: ["/home/:path*", "/profile/:path*", "/u/:path*", "/circles"],
 };

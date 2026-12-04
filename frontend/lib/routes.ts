@@ -15,9 +15,9 @@ export const routes = {
   demo: "/demo",
   stories: "/stories",
   story: (slug: string) => `/stories/${slug}`,
-  // Labelled "Circles" in the app; the path is renamed together with the landing copy later.
-  communities: "/communities",
-  community: (slug: string) => `/communities/${slug}`,
+  circles: "/circles",
+  // No tab: the circle picks one (guide for newcomers, posts for members).
+  circle: (slug: string, tab?: "guide" | "posts") => `/circles/${slug}${tab ? `?tab=${tab}` : ""}`,
   newStory: "/stories/new",
   search: "/search",
   messages: "/messages",

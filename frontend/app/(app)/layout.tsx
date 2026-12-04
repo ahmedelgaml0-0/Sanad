@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
-import { AppShell } from "./_components/AppShell";
+import { SignedInShell } from "./_components/SignedInShell";
 import { AppShellFallback } from "./_components/AppShellFallback";
 
 // Signed-in pages are personal: keep them out of search engines.
@@ -10,7 +10,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <Suspense fallback={<AppShellFallback />}>
-      <AppShell>{children}</AppShell>
+      <SignedInShell>{children}</SignedInShell>
     </Suspense>
   );
 }
