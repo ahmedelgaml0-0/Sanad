@@ -1,14 +1,15 @@
 import { getTranslations } from "next-intl/server";
-import { CalendarCheck, PenLine, UsersRound, type LucideIcon } from "lucide-react";
+import { BookOpen, Lightbulb, MessagesSquare, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LeafDecor } from "@/components/ui/LeafDecor";
 
-type StepKey = "checkIn" | "share" | "circle";
+// The order is the journey: understand the condition, learn from others, ask when something comes up.
+type StepKey = "understand" | "learn" | "ask";
 
 const steps: { key: StepKey; icon: LucideIcon }[] = [
-  { key: "checkIn", icon: CalendarCheck },
-  { key: "share", icon: PenLine },
-  { key: "circle", icon: UsersRound },
+  { key: "understand", icon: BookOpen },
+  { key: "learn", icon: Lightbulb },
+  { key: "ask", icon: MessagesSquare },
 ];
 
 export async function HowItWorks() {

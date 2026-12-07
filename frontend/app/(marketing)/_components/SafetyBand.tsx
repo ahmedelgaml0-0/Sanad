@@ -1,14 +1,14 @@
 import { getTranslations } from "next-intl/server";
-import { ShieldUser, Sprout, TriangleAlert, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { BookCheck, ShieldUser, Sprout, TriangleAlert, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
-type ItemKey = "penName" | "experience" | "report" | "visibility";
+type ItemKey = "penName" | "experience" | "sources" | "report";
 
 const items: { key: ItemKey; icon: LucideIcon }[] = [
   { key: "penName", icon: ShieldUser },
   { key: "experience", icon: Sprout },
+  { key: "sources", icon: BookCheck },
   { key: "report", icon: TriangleAlert },
-  { key: "visibility", icon: SlidersHorizontal },
 ];
 
 export async function SafetyBand() {

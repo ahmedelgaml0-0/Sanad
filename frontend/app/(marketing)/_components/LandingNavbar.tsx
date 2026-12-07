@@ -13,8 +13,8 @@ export async function LandingNavbar() {
 
   // In-page anchors: each points at a section id further down the landing page.
   const links = [
-    { href: "#communities", label: t("communities") },
-    { href: "#stories", label: t("stories") },
+    { href: "#circles", label: t("circles") },
+    { href: "#from-circles", label: t("posts") },
     { href: "#how-it-works", label: t("howItWorks") },
     { href: "#safety", label: t("safety") },
   ];

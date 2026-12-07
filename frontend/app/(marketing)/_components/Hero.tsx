@@ -69,10 +69,10 @@ export async function Hero() {
           </div>
 
           <Link
-            href={routes.stories}
+            href="#circles"
             className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink hover:text-primary-solid"
           >
-            {t("readStories")}
+            {t("readGuide")}
             <DirectionalArrow />
           </Link>
 

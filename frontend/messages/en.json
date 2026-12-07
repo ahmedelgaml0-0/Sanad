@@ -1,12 +1,12 @@
 {
   "metadata": {
     "title": "Sanad",
-    "description": "A calm peer-support community for people living with chronic conditions."
+    "description": "Understand your chronic condition, learn what works from people living with it, and ask when you need to."
   },
   "common": {
     "brand": "Sanad",
     "joinShort": "Join",
-    "join": "Join the community",
+    "join": "Join Sanad",
     "tryDemo": "Try the demo",
     "signIn": "Sign in",
     "skipToContent": "Skip to content",
@@ -15,94 +15,96 @@
   "landing": {
     "nav": {
       "label": "Main",
-      "communities": "Communities",
-      "stories": "Stories",
+      "circles": "Circles",
+      "posts": "Tips & questions",
       "howItWorks": "How it works",
-      "safety": "Safety center",
+      "safety": "Safety",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "memberPrompt": "Already a member? <link>Sign in</link>"
     },
     "hero": {
-      "badge": "A peer-support community",
-      "title": "You’re not alone on this journey.",
-      "subtitle": "Sanad is a calm space for people living with chronic conditions to share their stories, find others who understand, and get through the hard days together.",
+      "badge": "Guides and know-how for chronic conditions",
+      "title": "Understand it. Live well with it.",
+      "subtitle": "Sanad helps you make sense of your condition, learn what works from people who live with it, and ask when something comes up, so it takes up less of your life.",
       "demoHint": "No sign-up, one click",
-      "readStories": "Read stories first",
-      "socialProof": "People sharing and listening every day.",
+      "socialProof": "People sharing what works, every day.",
       "imageAlt": "A woman with her eyes closed, resting peacefully among leaves under a warm sun",
-      "socialProofLabel": "Members of the Sanad community"
+      "socialProofLabel": "Members of the Sanad community",
+      "readGuide": "Read a guide first, no account needed"
     },
     "howItWorks": {
-      "title": "A little support, in your own way",
-      "checkIn": {
-        "title": "Check in daily",
-        "body": "Say how you’re feeling in seconds. Private by default."
+      "title": "Less guessing, more living",
+      "understand": {
+        "title": "Understand it",
+        "body": "Clear, sourced guides to your condition, in plain words."
       },
-      "share": {
-        "title": "Share your story",
-        "body": "Write about a hard stretch or a small win. Others respond with <em>I relate</em> or <em>Sending support</em>."
+      "learn": {
+        "title": "Learn what works",
+        "body": "Tips, questions and research from people living with it. The most <em>helpful</em> rise to the top."
       },
-      "circle": {
-        "title": "Find your circle",
-        "body": "Join communities around shared experiences and chat live with people who understand."
+      "ask": {
+        "title": "Ask when you need to",
+        "body": "Each circle has a live help room. Drop in when something comes up, then get back to your life."
       }
     },
-    "stories": {
-      "eyebrow": "Stories worth sharing",
-      "title": "Real journeys, told by the people living them.",
-      "browseAll": "Browse all stories",
-      "readTime": "{minutes, plural, one {# min read} other {# min read}}",
-      "relate": "I relate · {count}",
-      "support": "Sending support · {count}",
-      "reactionsLabel": "{relate} people relate, {support} sent support"
-    },
     "conversations": {
-      "title": "It helps to talk with someone who’s been there.",
-      "subtitle": "A place to share, to listen, and to feel understood.",
+      "title": "Ask, and someone who’s been there answers.",
+      "subtitle": "Every circle has a live help room for everyday questions, answered by people who live with it.",
       "imageAlt": "Two cups of tea on a sunlit wooden table beside a window"
     },
     "communities": {
-      "title": "Find your people",
-      "subtitle": "Explore welcoming communities built around shared experiences, where you can connect, learn, and feel less alone.",
-      "members": "{count, plural, one {{formatted} member} other {{formatted} members}}",
-      "online": "{formatted} online",
-      "explore": "Explore community",
-      "exploreLabel": "Explore the {name} community"
+      "title": "Start with your circle",
+      "subtitle": "Each circle opens with a clear guide to the condition, then the tips and questions of people living with it. The guides are free to read, no account needed.",
+      "guideLength": "Guide · {minutes} min read",
+      "readGuide": "Read the guide",
+      "readGuideLabel": "Read the guide to {name}"
     },
     "safety": {
       "eyebrow": "Built with care",
-      "title": "A safe space comes first.",
-      "subtitle": "Sanad is for peer support and shared experience. It never replaces your doctor.",
+      "title": "Trust comes first.",
+      "subtitle": "Sanad is for shared experience and understanding. It never replaces your doctor.",
       "penName": {
         "title": "Go by a pen name",
         "body": "Share without your real identity."
       },
       "experience": {
         "title": "Experience, not prescriptions",
-        "body": "Stories are personal, never medical advice."
+        "body": "Tips are what worked for someone, never medical advice."
       },
       "report": {
         "title": "Report and block",
         "body": "Step away from anything that feels wrong."
       },
-      "visibility": {
-        "title": "You control visibility",
-        "body": "Private, circle-only, or public."
+      "sources": {
+        "title": "Sources, not rumours",
+        "body": "Guides list every source, and research posts must link theirs."
       }
     },
     "cta": {
-      "title": "You don’t have to do this alone.",
-      "subtitle": "Find understanding, one conversation at a time."
+      "title": "Come back whenever you need to.",
+      "subtitle": "Start with a guide today. Join a circle when you’re ready."
     },
     "footer": {
-      "tagline": "A place to feel understood.",
+      "tagline": "Understand it, and live well with it.",
       "label": "Footer",
       "about": "About",
       "guidelines": "Community guidelines",
       "privacy": "Privacy",
       "contact": "Contact",
       "copyright": "© {year} Sanad. A portfolio project by Ahmed. Not a medical service."
+    },
+    "posts": {
+      "eyebrow": "From the circles",
+      "title": "What people living with it have learned.",
+      "browseAll": "Explore the circles",
+      "types": {
+        "tip": "Tip",
+        "question": "Question",
+        "research": "Research"
+      },
+      "helpful": "{formatted} found this helpful",
+      "source": "Source: {site}"
     }
   },
   "auth": {
