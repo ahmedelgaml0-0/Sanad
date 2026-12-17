@@ -17,7 +17,7 @@ export function AuthPanel({ title, subtitle, children, headingRef, alignTop = fa
   return (
     <div
       data-align-top={alignTop || undefined}
-      className="flex flex-col gap-6 rounded-[1.75rem] border border-border bg-panel p-5 [--color-muted:var(--color-body)] sm:p-8 lg:rounded-[2rem] lg:p-10"
+      className="flex flex-col gap-6 rounded-[1.75rem] border border-border bg-panel p-5 [--color-muted:var(--color-body)] sm:p-8 lg:rounded-[2rem] lg:p-10 xl:gap-5 xl:px-10 xl:py-9"
     >
       <div className="flex flex-col gap-2">
         {/* Slightly smaller inside the panel so "Join the community" stays on one line. */}

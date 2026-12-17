@@ -17,7 +17,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
     // relative isolate: the meadow below is positioned against this wrapper and kept behind its content (-z-10).
     <div className="relative isolate flex min-h-screen flex-col">
       {/* relative z-10: keeps the logo and back link above the illustration when it is pulled up beside them. */}
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center xl:max-w-[clamp(72rem,40rem+40vw,80rem)] justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Logo />
         <Link
           href={routes.home}
@@ -30,7 +30,10 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
         </Link>
       </header>
 
-      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-4 pb-24 sm:px-6 lg:pb-16 lg:grid-cols-[1fr_minmax(0,32rem)] lg:gap-12 lg:px-8">
+      {/* From xl the art and the form get equal halves, so both grow together as the screen widens (a fixed-width form
+          would stand still while the art grew around it). The gap between them grows too (about 4rem at 1280px, capped
+          at 8rem), and the layout itself widens gradually (72rem at 1280px up to 80rem at 1600px), so the growing gap doesn't shrink either half. */}
+      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-4 pb-24 sm:px-6 lg:grid-cols-[1fr_minmax(0,32rem)] lg:gap-12 lg:px-8 lg:pb-16 xl:grid-cols-2 xl:gap-[clamp(4rem,7vw-1.5rem,8rem)] xl:max-w-[clamp(72rem,40rem+40vw,80rem)]">
         {/* Phones and tablets: a short band around the two faces, so the form is reached without scrolling past a picture.
             Two columns start at laptop width (lg); on a tablet the side image would be squeezed to a thumbnail. */}
         <Image
@@ -40,18 +43,23 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
           sizes="100vw"
           className="-mx-4 h-auto w-[calc(100%+2rem)] max-w-none sm:-mx-6 sm:w-[calc(100%+3rem)] lg:hidden"
         />
-        {/* Laptops and up: the full portrait illustration beside the form, centred on it. Slightly wider than its
-            column (it fades at the edges) and lifted 4% to sit at the optical centre, which reads as centred to the eye. */}
+        {/* Laptops and up: the full portrait illustration beside the form, slightly wider than its column (it fades at the edges).
+            From xl, where the column reaches full width, it's anchored to the bottom of the row so the art and the card end on
+            the same line. The file's last 4% is a transparent fade, so it's moved down by that much: the visible flowers, not the
+            image box, meet the card's bottom edge. Below xl the column is too narrow for that, so it stays centred, lifted 4%. */}
         <Image
           src={friendsImage}
           alt={t("imageAlt")}
           sizes="50vw"
-          className="hidden h-auto w-[112%] max-w-none -translate-y-[4%] justify-self-center lg:block"
+          className="hidden h-auto w-[112%] max-w-none -translate-y-[4%] justify-self-center lg:block xl:w-[118%] xl:translate-y-[4%] xl:self-end"
         />
 
         {/* On tablets the form stays at a comfortable reading width instead of stretching across the screen.
             A page whose panel opts into alignTop is lifted to the top of the row, level with the illustration. */}
-        <div className="mx-auto w-full max-w-lg lg:max-w-none lg:has-[[data-align-top]]:self-start">{children}</div>
+        {/* From xl the card sits on the row's bottom like the art, so the two still end together when the art is the taller one. */}
+        <div className="mx-auto w-full max-w-lg lg:max-w-none lg:has-[[data-align-top]]:self-start xl:self-end xl:has-[[data-align-top]]:self-start">
+          {children}
+        </div>
       </main>
 
       {/* A watercolour meadow behind the bottom of the page, full width at its natural shape: it gives the page
@@ -68,7 +76,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-auto max-h-[27rem] min-h-40 w-full object-cover object-bottom select-none [mask-image:linear-gradient(to_top,black_85%,transparent)]"
       />
 
-      <footer className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <footer className="mx-auto w-full max-w-6xl px-4 xl:max-w-[clamp(72rem,40rem+40vw,80rem)] sm:px-6 lg:px-8">
         {/* Body colour, not muted: the text sits on the meadow's soft haze, where muted grey is too faint. */}
         <p className="py-5 text-center text-sm text-body">{t("footer")}</p>
       </footer>
