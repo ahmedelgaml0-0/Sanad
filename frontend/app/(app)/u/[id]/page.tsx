@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/u/[id]">): Promis
 export default async function UserProfilePage({ params }: PageProps<"/u/[id]">) {
   const { id } = await params;
   const me = await getCurrentUser();
-  // Your own id here gets the full page with your check-ins and edit button.
+  // Your own id here gets your own page, with its edit button and private settings.
   if (me?.id === id) redirect(routes.profile);
 
   const profile = await getProfile(id);

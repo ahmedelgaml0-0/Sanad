@@ -4,7 +4,6 @@ import cookieParser from "cookie-parser";
 import { env } from "./config/env";
 import { errorHandler, notFound } from "./middleware/errorHandler";
 import { authRoutes } from "./modules/auth/auth.routes";
-import { checkInRoutes } from "./modules/checkins/checkins.routes";
 import { circleRoutes } from "./modules/circles/circles.routes";
 import { profileRoutes } from "./modules/profile/profile.routes";
 
@@ -23,7 +22,6 @@ app.get("/api/v1/health", (_req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/checkins", checkInRoutes);
 app.use("/api/v1/circles", circleRoutes);
 app.use("/api/v1", profileRoutes);
 

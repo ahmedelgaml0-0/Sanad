@@ -241,17 +241,13 @@
     "nav": {
       "label": "Main",
       "home": "Home",
-      "search": "Search",
       "circles": "Circles",
-      "stories": "Stories",
-      "messages": "Messages",
       "notifications": "Notifications",
       "saved": "Saved",
       "profile": "Your profile",
       "settings": "Settings",
       "signOut": "Sign out",
       "signingOut": "Signing out…",
-      "share": "Share",
       "unread": "new activity",
       "profileShort": "Profile"
     },
@@ -261,45 +257,15 @@
       "morning": "Good morning, {name}",
       "afternoon": "Good afternoon, {name}",
       "evening": "Good evening, {name}",
-      "subtitle": "Hope today brings you a little more ease."
+      "subtitle": "What do you need today?",
+      "welcome": "Welcome to Sanad, {name}",
+      "firstVisitSubtitle": "Let’s start with your circle. Read its guide first, join when you’re ready."
     },
-    "checkIn": {
-      "title": "How are you feeling today?",
-      "privacy": "Only you can see this",
-      "moods": {
-        "veryLow": "Very low",
-        "low": "Low",
-        "okay": "Okay",
-        "good": "Good",
-        "great": "Great"
-      },
-      "noteLabel": "Private note",
-      "notePlaceholder": "A private note, only you can see this",
-      "save": "Save check-in",
-      "saving": "Saving…",
-      "pickMood": "Choose how you're feeling first.",
-      "saved": "Today you're feeling {mood}.",
-      "edit": "Edit"
-    },
-    "composer": {
-      "prompt": "Share a story with your circles…",
-      "action": "Share a story"
-    },
-    "feed": {
-      "title": "Latest from your circles",
-      "seeAll": "See all",
-      "meta": "<time>{when}</time> · <circle>{circleName}</circle>",
-      "relateCount": "I relate · {count}",
-      "supportCount": "Sending support · {count}",
-      "replies": "{count, plural, =0 {No replies yet} one {# reply} other {# replies}}",
-      "save": "Save story",
-      "empty": "Your feed fills up as you join circles."
-    },
-    "thought": "Progress isn't always loud. Sometimes it's just getting through the day.",
-    "notAlone": {
-      "title": "You're not alone",
-      "text": "A place for sharing, supporting, and understanding each other.",
-      "cta": "Open your circles"
+    "hero": {
+      "art": "Two friends sitting shoulder to shoulder in a meadow, looking at the sun rising over a misty valley.",
+      "pause": "Pause the animation",
+      "resume": "Play the animation",
+      "replay": "Replay the animation"
     },
     "discover": {
       "title": "Discover circles",
@@ -321,15 +287,6 @@
       "editProfile": "Edit profile",
       "noBio": "Add a few words about yourself",
       "addBio": "Add bio",
-      "checkIns": {
-        "title": "Your check-ins",
-        "privacy": "Only you can see this",
-        "from": "30 days ago",
-        "today": "Today",
-        "listLabel": "Your moods over the last 30 days",
-        "noCheckIn": "no check-in",
-        "empty": "Your mood check-ins will appear here."
-      },
       "circles": {
         "own": "Your circles",
         "other": "Circles",
@@ -377,6 +334,25 @@
         "text": "It may have been a demo account that has ended, or the link is wrong.",
         "back": "Back home"
       }
+    },
+    "guides": {
+      "title": "Your guides",
+      "readTime": "{minutes} min read",
+      "tip": "{title}:"
+    },
+    "yourCircles": {
+      "title": "Your circles",
+      "guide": "Guide",
+      "posts": "Posts",
+      "soon": "Soon this page will show new questions, the most helpful tips and new research from your circles."
+    },
+    "firstVisit": {
+      "stepsLabel": "How Sanad works",
+      "guideLength": "Guide · {minutes} min read",
+      "readGuide": "Read the guide",
+      "afterJoining": "Once you join, this page shows new questions, the most helpful tips and new research from your circles.",
+      "howTitle": "How Sanad works",
+      "howBody": "Sanad is a place you pass through. Learn what you need, ask when something comes up, then get back to your life. It will be here when you need it again."
     }
   },
   "circles": {

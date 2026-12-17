@@ -8,8 +8,8 @@ import type { UpdateProfileInput } from "./profile.validation";
 // Just the slug: the circle's name is the frontend's to show (and translate).
 type CircleChip = { slug: string };
 
-// What anyone signed in may see. Built field by field (never by spreading the user), so email, sessions,
-// time zone or check-ins can't leak into another person's view by accident.
+// What anyone signed in may see. Built field by field (never by spreading the user), so email, sessions
+// or settings can't leak into another person's view by accident.
 export type PublicProfile = {
   id: string;
   penName: string;

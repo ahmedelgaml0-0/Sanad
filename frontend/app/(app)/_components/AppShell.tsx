@@ -36,7 +36,7 @@ export async function AppShell({ user, children }: { user: AuthUser; children: R
         </main>
       </div>
 
-      <MobileTabBar badges={badges} />
+      <MobileTabBar />
       <Toaster />
 
       {/* Decorative sprigs in the bottom corners, behind everything; wide screens only. */}

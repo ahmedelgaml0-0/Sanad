@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bell, BookOpen, Bookmark, House, MessageCircle, Search, Settings, Users } from "lucide-react";
+import { Bell, Bookmark, House, Settings, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/ui/Avatar";
 import { avatarSrc } from "@/lib/avatars";
@@ -32,17 +32,7 @@ export async function Sidebar({ user, badges }: { user: AuthUser; badges: NavBad
 
       <ul className="flex flex-col gap-1.5">
         <li><RailLink href={routes.app} label={t("home")} icon={<House aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
-        <li><RailLink href={routes.search} label={t("search")} icon={<Search aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
         <li><RailLink href={routes.circles} label={t("circles")} icon={<Users aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
-        <li><RailLink href={routes.stories} label={t("stories")} icon={<BookOpen aria-hidden="true" className={icon} strokeWidth={1.75} />} /></li>
-        <li>
-          <RailLink
-            href={routes.messages}
-            label={t("messages")}
-            icon={<MessageCircle aria-hidden="true" className={icon} strokeWidth={1.75} />}
-            unreadLabel={badges.messages ? unread : undefined}
-          />
-        </li>
         <li>
           <RailLink
             href={routes.notifications}

@@ -13,14 +13,9 @@ export const routes = {
   // Where people land after signing in (the signed-in app home).
   app: "/home",
   demo: "/demo",
-  stories: "/stories",
-  story: (slug: string) => `/stories/${slug}`,
   circles: "/circles",
   // No tab: the circle picks one (guide for newcomers, posts for members).
   circle: (slug: string, tab?: "guide" | "posts") => `/circles/${slug}${tab ? `?tab=${tab}` : ""}`,
-  newStory: "/stories/new",
-  search: "/search",
-  messages: "/messages",
   notifications: "/notifications",
   saved: "/saved",
   profile: "/profile",

@@ -38,11 +38,6 @@
 
   /* Signed-in app */
   --color-notify: #e07a4f; /* unread dot: the one saturated colour, kept tiny */
-  --color-mood-very-low: #ecb3b6;
-  --color-mood-low: #f3c4a2;
-  --color-mood-okay: #f5d98f;
-  --color-mood-good: #c6d9a8;
-  --color-mood-great: #a8c58c;
 
   /* Warm-brown shadows instead of grey ones, so cards sit on the cream page instead of looking dirty. */
   --shadow-card: 0 1px 2px rgb(90 70 54 / 0.04), 0 12px 32px -18px rgb(90 70 54 / 0.2);
