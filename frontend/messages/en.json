@@ -10,7 +10,11 @@
     "tryDemo": "Try the demo",
     "signIn": "Sign in",
     "skipToContent": "Skip to content",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "motion": {
+      "pause": "Pause the animation",
+      "resume": "Play the animation"
+    }
   },
   "landing": {
     "nav": {
@@ -262,10 +266,7 @@
       "firstVisitSubtitle": "Let’s start with your circle. Read its guide first, join when you’re ready."
     },
     "hero": {
-      "art": "Two friends sitting shoulder to shoulder in a meadow, looking at the sun rising over a misty valley.",
-      "pause": "Pause the animation",
-      "resume": "Play the animation",
-      "replay": "Replay the animation"
+      "art": "Two friends sitting shoulder to shoulder in a meadow, looking at the sun rising over a misty valley."
     },
     "discover": {
       "title": "Discover circles",

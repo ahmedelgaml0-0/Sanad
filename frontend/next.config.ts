@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // AVIF first: the watercolour layers are about half the size of WebP; browsers without it get WebP.
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
