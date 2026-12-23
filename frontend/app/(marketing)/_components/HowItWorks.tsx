@@ -17,9 +17,10 @@ export async function HowItWorks() {
 
   return (
     <section id="how-it-works" aria-labelledby="how-it-works-title" className="relative overflow-x-clip py-16 md:py-24">
-      {/* Deliberately uneven (size, height, angle) and partly off-screen, so they read as growing in, not placed. */}
-      <LeafDecor variant="left" className="-start-8 top-12 w-40 -rotate-[18deg] opacity-85" />
-      <LeafDecor variant="right" className="-end-4 top-0 w-32 rotate-[8deg] opacity-75" />
+      {/* Deliberately uneven (size, height, angle) and partly off-screen, so they read as growing in, not placed.
+          With the two in Communities they sway as scissors: top-right with bottom-left, top-left with bottom-right. */}
+      <LeafDecor variant="left" sway="counterclockwise" className="-start-8 top-12 w-40 -rotate-[18deg] opacity-85" />
+      <LeafDecor variant="right" sway="clockwise" className="-end-4 top-0 w-32 rotate-[8deg] opacity-75" />
 
       <Container>
         <h2 id="how-it-works-title" className="text-center font-serif text-4xl sm:text-5xl">

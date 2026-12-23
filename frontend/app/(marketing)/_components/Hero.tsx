@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Sparkles } from "lucide-react";
@@ -7,7 +6,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { Avatar } from "@/components/ui/Avatar";
 import { routes } from "@/lib/routes";
-import heroImage from "@/public/images/landing/hero.webp";
+import { LandingHeroScene } from "./scenes/LandingHeroScene";
 
 const socialProofAvatars = [
   { name: "Maya", src: "/images/landing/avatar-1.webp" },
@@ -97,14 +96,11 @@ export async function Hero() {
           </div>
         </div>
 
-        {/* Above the fold, so it is preloaded instead of lazy-loaded.
+        {/* Above the fold, so its still is preloaded and its layers load right away.
             On wide screens it bleeds past the edge; its soft edges fade into the page. */}
-        <Image
-          src={heroImage}
+        <LandingHeroScene
           alt={t("imageAlt")}
-          preload
-          sizes="(min-width: 768px) 55vw, 100vw"
-          className="mx-auto h-auto w-full max-w-xl md:w-[106%] md:max-w-none lg:w-[110%] lg:-mt-5"
+          className="relative mx-auto aspect-[1280/1100] w-full max-w-xl md:w-[106%] md:max-w-none lg:w-[110%] lg:-mt-5"
         />
       </Container>
     </section>

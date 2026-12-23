@@ -79,3 +79,26 @@
     }
   }
 }
+
+/* Decorative landing leaves sway like the blades of scissors opening and closing: the top-right and bottom-left
+   leaves turn one way while the other diagonal turns back. --leaf-turn (1 or -1, set per leaf) picks the side.
+   All four start on the same frame, so they stay in step. */
+@keyframes leaf-sway {
+  from {
+    transform: rotate(calc(var(--leaf-turn) * -3deg));
+  }
+  to {
+    transform: rotate(calc(var(--leaf-turn) * 3deg));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leaf-sway {
+    animation: leaf-sway 4.5s ease-in-out infinite alternate;
+  }
+}
+
+/* A scene's pause button pauses the whole page (motionPause.ts), these CSS-only loops included. */
+:root[data-motion-paused] .leaf-sway {
+  animation-play-state: paused;
+}

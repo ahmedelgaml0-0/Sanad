@@ -18,8 +18,8 @@ export async function Communities() {
   return (
     <section id="circles" aria-labelledby="circles-title" className="relative overflow-x-clip py-16 md:py-24">
       {/* Mirrored images and a different arrangement from "How it works", so the two sections don't look copy-pasted. */}
-      <LeafDecor variant="right" flip className="-start-6 top-2 w-32 rotate-[10deg] opacity-75" />
-      <LeafDecor variant="left" flip className="-end-8 top-20 w-44 -rotate-[12deg] opacity-85" />
+      <LeafDecor variant="right" flip sway="clockwise" className="-start-6 top-2 w-32 rotate-[10deg] opacity-75" />
+      <LeafDecor variant="left" flip sway="counterclockwise" className="-end-8 top-20 w-44 -rotate-[12deg] opacity-85" />
 
       <Container>
         <div className="mx-auto flex max-w-2xl flex-col gap-4 text-center">
