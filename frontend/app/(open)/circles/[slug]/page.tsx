@@ -52,14 +52,14 @@ async function CircleScreen({ params, searchParams }: PageProps<"/circles/[slug]
   const view = (
     <div className="flex flex-col gap-6 pt-4 pb-28 md:pt-10 md:pb-14">
       <CircleHeader circle={circle} viewer={viewer} tab={active} />
-      <CircleTabs slug={circle.slug} active={active} postsLocked={viewer !== "member"} offset={user ? "app" : "public"}>
+      <CircleTabs slug={circle.slug} active={active} offset={user ? "app" : "public"}>
         {active === "guide" && (
           <div className="lg:hidden">
             <GuideToc title={t("guide.onThisPage")} sections={sections} variant="mobile" />
           </div>
         )}
       </CircleTabs>
-      {active === "guide" ? <GuideView slug={circle.slug} guide={guide} viewer={viewer} /> : <PostsPanel circle={circle} viewer={viewer} />}
+      {active === "guide" ? <GuideView slug={circle.slug} guide={guide} viewer={viewer} /> : <PostsPanel circle={circle} />}
       <p className="pt-4 text-center text-xs text-muted italic">{t("disclaimer")}</p>
     </div>
   );

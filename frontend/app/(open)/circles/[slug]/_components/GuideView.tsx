@@ -1,13 +1,10 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Leaf, Lock, Sprout } from "lucide-react";
+import { Leaf, Sprout } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { JoinCircleButton } from "@/components/circles/JoinCircleButton";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
 import { readMinutes } from "@/content/guides";
 import type { Guide } from "@/content/guides/types";
-import { avatarSrc } from "@/lib/avatars";
+import { Avatar } from "@/components/ui/Avatar";
 import type { CircleSlug } from "@/lib/circles";
 import { routes } from "@/lib/routes";
 import { GuideToc } from "./GuideToc";
@@ -68,7 +65,7 @@ export async function GuideView({ slug, guide, viewer }: { slug: CircleSlug; gui
                 {guide.howItWorks.steps.map((step) => (
                   <li key={step.label} className="relative flex flex-col items-center gap-2 text-center">
                     <span className="grid size-16 place-items-center rounded-full bg-cream ring-4 ring-background sm:size-22">
-                      <Image src={avatarSrc(step.art)} alt="" width={88} height={88} className="size-12 rounded-full sm:size-16" />
+                      <Avatar avatar={step.art} size={64} className="max-sm:size-12!" />
                     </span>
                     <span className="text-sm leading-tight font-semibold text-ink">{step.label}</span>
                   </li>
@@ -112,9 +109,6 @@ export async function GuideView({ slug, guide, viewer }: { slug: CircleSlug; gui
           </ul>
         </Section>
 
-        {/* Members will see real posts here once posts exist; until then this block is only an invitation. */}
-        {!member && <OthersPreview slug={slug} viewer={viewer} />}
-
         <Section id="myths" n={5} title={t("sections.myths")}>
           <ul className="flex flex-col gap-3">
             {guide.myths.map((item) => (
@@ -135,7 +129,7 @@ export async function GuideView({ slug, guide, viewer }: { slug: CircleSlug; gui
         <Section id="doctor" n={6} title={t("sections.doctor")}>
           {/* Warm amber, not red: important without being alarming. */}
           <div className="flex gap-5 rounded-2xl bg-sun/35 p-5 sm:p-6">
-            <Image src={avatarSrc("buttercup")} alt="" width={72} height={72} className="hidden size-18 shrink-0 rounded-full sm:block" />
+            <Avatar avatar="buttercup" size={72} className="max-sm:hidden" />
             <div className="flex flex-col gap-4">
               <div>
                 <h4 className="font-bold text-ink">{t("doctorSoon")}</h4>
@@ -193,53 +187,12 @@ function Section({ id, n, title, children }: { id: GuideSection; n: number; titl
   );
 }
 
-async function OthersPreview({ slug, viewer }: { slug: CircleSlug; viewer: Viewer }) {
-  const t = await getTranslations("circles.guide");
-  const kinds = [
-    { label: t("othersStory"), art: "daisy" },
-    { label: t("othersQuestion"), art: "lavender" },
-    { label: t("othersTip"), art: "fern" },
-  ] as const;
-
-  return (
-    <section aria-labelledby="others-title" className="flex flex-col gap-3">
-      <h3 id="others-title" className="text-xl font-bold">
-        {t("others")}
-      </h3>
-      <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
-        {kinds.map((kind) => (
-          <li key={kind.label} aria-hidden="true" className="flex w-44 shrink-0 snap-start flex-col gap-3 rounded-2xl bg-surface p-4 shadow-card sm:w-auto">
-            <div className="flex items-start justify-between">
-              <Image src={avatarSrc(kind.art)} alt="" width={40} height={40} className="size-10 rounded-full" />
-              <Lock className="size-4 text-olive-ink" />
-            </div>
-            <p className="font-semibold text-ink">{kind.label}</p>
-            {/* Blurred lines stand in for the text members can read. */}
-            <div className="flex flex-col gap-2">
-              <span className="h-2 w-full rounded-full bg-cream" />
-              <span className="h-2 w-5/6 rounded-full bg-cream" />
-              <span className="h-2 w-2/3 rounded-full bg-cream" />
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[15px]">
-        <p>{viewer === "visitor" ? t("othersLockedVisitor") : t("othersLockedMember")}</p>
-        <Link href={routes.circle(slug, "posts")} scroll={false} className="inline-flex items-center gap-1 font-semibold text-forest underline underline-offset-4">
-          {t("seeMore")}
-          <DirectionalArrow />
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 async function ClosingCard({ slug, viewer }: { slug: CircleSlug; viewer: Viewer }) {
   const [t, tc] = await Promise.all([getTranslations("circles.guide"), getTranslations("circles")]);
 
   return (
     <section className="flex flex-col items-start gap-5 rounded-[1.75rem] bg-sage-tint p-6 sm:flex-row sm:items-center sm:p-7">
-      <Image src={avatarSrc("daisy")} alt="" width={80} height={80} className="hidden size-20 shrink-0 rounded-full sm:block" />
+      <Avatar avatar="daisy" size={80} className="max-sm:hidden" />
       <div className="flex-1">
         <h3 className="text-xl font-bold">{t("closingTitle")}</h3>
         <p className="mt-1">{viewer === "visitor" ? t("closingBodyVisitor") : t("closingBody")}</p>

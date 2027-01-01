@@ -5,12 +5,12 @@ export const obesity: Guide = {
   updatedOn: "2026-12-26",
   whatItIs: [
     "Obesity is a long-term condition in which body weight starts to affect health. It usually develops slowly, and it rarely has one cause.",
-    "Food and activity matter, but so do genes, sleep, stress, medicines, other conditions and the place you live. Some of these aren't in your control, and it can develop in people who eat well and stay active.",
+    "Food and activity matter, but so do genes, sleep, stress, medicines, other conditions and the place you live. Some of these aren’t in your control, and it can develop in people who eat well and stay active.",
   ],
   howItWorks: {
     text: [
-      "Genes can influence how hungry you feel, how quickly you feel full, how active you are, and where your body stores fat. Usually it's many genes, each adding a little; conditions caused by a single gene exist, but they're rare.",
-      "Studies of twins and families suggest that genes explain between 40% and 70% of the differences in body size between people. That describes a whole population. It doesn't mean 70% of any one person's weight is fixed.",
+      "Genes can influence how hungry you feel, how quickly you feel full, how active you are, and where your body stores fat. Usually it’s many genes, each adding a little; conditions caused by a single gene exist, but they’re rare.",
+      "Studies of twins and families suggest that genes explain between 40% and 70% of the differences in body size between people. That describes a whole population. It doesn’t mean 70% of any one person’s weight is fixed.",
       "The body also defends its weight. When someone eats less, hormones raise their appetite and the body uses less energy, and both of these push the weight back up.",
     ],
     steps: [
@@ -22,7 +22,7 @@ export const obesity: Guide = {
     stepsNote: "This is biology doing its job, not a person failing at theirs.",
   },
   experiences: [
-    { icon: "people", text: "Being judged by strangers, family and sometimes at the doctor's" },
+    { icon: "people", text: "Being judged by strangers, family and sometimes at the doctor’s" },
     { icon: "bowl", text: "Feeling hungry more often, or full later, than other people" },
     { icon: "weight", text: "Weight that comes back after hard work" },
     { icon: "heart", text: "Putting off care because of how you expect to be treated" },
@@ -41,26 +41,27 @@ export const obesity: Guide = {
     {
       icon: "pill",
       title: "Ask about your medicines",
-      text: "Some medicines for depression, epilepsy, diabetes or blood pressure, and steroids, can add weight. Don't stop one yourself; ask if there's another option.",
+      text: "Some medicines for depression, epilepsy, diabetes or blood pressure, and steroids, can add weight. Don’t stop one yourself; ask if there’s another option.",
     },
     {
       icon: "footprints",
       title: "Move for more than weight",
-      text: "Choose movement you enjoy. It's good for your health and your mood, whatever the scale says.",
+      text: "Choose movement you enjoy. It’s good for your health and your mood, whatever the scale says.",
     },
   ],
   myths: [
     {
-      myth: "It's only a lack of willpower.",
-      fact: "Genes, hormones, sleep, stress, medicines and other conditions all play a part, and some of them can't be chosen.",
+      myth: "It’s only a lack of willpower.",
+      fact: "Genes, hormones, sleep, stress, medicines and other conditions all play a part, and some of them can’t be chosen.",
     },
     {
       myth: "If the weight came back, they gave up.",
       fact: "After weight loss the body raises appetite and uses less energy. Regaining is a common, physical response.",
+      alsoAPost: true,
     },
     {
       myth: "Treatment just means eating less.",
-      fact: "Care can include sleep, mental health, food, movement, treating other conditions, medicines and surgery. It isn't only about losing weight.",
+      fact: "Care can include sleep, mental health, food, movement, treating other conditions, medicines and surgery. It isn’t only about losing weight.",
     },
   ],
   doctor: {

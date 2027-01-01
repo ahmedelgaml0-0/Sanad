@@ -9,7 +9,7 @@ export const migraine: Guide = {
   ],
   howItWorks: {
     text: [
-      "It isn't fully known what causes migraine. It's linked to changes in how nerves and blood vessels in the brain behave, and you're more likely to have it if a close family member does.",
+      "It isn’t fully known what causes migraine. It’s linked to changes in how nerves and blood vessels in the brain behave, and you’re more likely to have it if a close family member does.",
       "An attack often moves through stages. Not everyone has every stage, and sometimes they happen at the same time.",
     ],
     steps: [
@@ -31,7 +31,7 @@ export const migraine: Guide = {
     {
       icon: "notebook",
       title: "Keep a simple diary",
-      text: "Note when attacks happen, what you'd eaten and how you'd slept. Patterns help you and your doctor spot what might trigger them.",
+      text: "Note when attacks happen, what you’d eaten and how you’d slept. Patterns help you and your doctor spot what might trigger them.",
     },
     {
       icon: "moon",
@@ -53,20 +53,21 @@ export const migraine: Guide = {
     {
       myth: "Migraine is just a bad headache.",
       fact: "An attack can also bring sickness, sensitivity to light and sound, and aura, and can stop you doing everyday things.",
+      alsoAPost: true,
     },
     {
-      myth: "If painkillers don't help, nothing will.",
+      myth: "If painkillers don’t help, nothing will.",
       fact: "There are other treatments, including ones that help prevent attacks. A doctor can talk you through the options.",
     },
   ],
   doctor: {
     soon: [
       "You have attacks more than once a week.",
-      "You're finding your migraine hard to control.",
+      "You’re finding your migraine hard to control.",
       "Attacks are severe, getting worse, or regularly come before or during your period.",
     ],
     urgent: [
-      "Get help the same day if an attack has lasted longer than 72 hours, aura lasts longer than an hour, or you're pregnant or have just had a baby.",
+      "Get help the same day if an attack has lasted longer than 72 hours, aura lasts longer than an hour, or you’re pregnant or have just had a baby.",
       "Call your local emergency number if a headache comes on suddenly and is extremely painful.",
       "Call your local emergency number if you have trouble speaking or remembering things, loss of vision or double vision, confusion, a seizure, or weakness on one side of your body or face.",
     ],

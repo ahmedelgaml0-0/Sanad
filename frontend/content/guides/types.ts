@@ -37,7 +37,8 @@ export type Guide = {
   };
   experiences: { icon: GuideIcon; text: string }[];
   dailyLife: { icon: GuideIcon; title: string; text: string }[];
-  myths: { myth: string; fact: string }[];
+  // alsoAPost: one of the circle's posts already says this, so home leaves the myth out.
+  myths: { myth: string; fact: string; alsoAPost?: true }[];
   doctor: {
     // When to book a normal appointment.
     soon: string[];

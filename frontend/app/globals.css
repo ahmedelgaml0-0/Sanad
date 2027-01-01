@@ -33,6 +33,7 @@
   --color-tint-lilac: #ebe4ec;
   --color-tint-fern: #e6ead6;
   --color-tint-butter: #f9edc8;
+  --color-hill: #dbe1c6; /* the front hill the circle plants stand on */
 
   /* Text */
   --color-ink: #5a4636; /* headlines, wordmark: warm brown, not near-black */
@@ -41,9 +42,6 @@
   --color-on-dark: #f4f1e8;
   --color-on-dark-muted: #cbd3be;
   --color-on-solid: #fffdf8; /* text on primary-solid / sage */
-
-  /* Signed-in app */
-  --color-notify: #e07a4f; /* unread dot: the one saturated colour, kept tiny */
 
   /* Warm-brown shadows instead of grey ones, so cards sit on the cream page instead of looking dirty. */
   --shadow-card: 0 1px 2px rgb(90 70 54 / 0.04), 0 12px 32px -18px rgb(90 70 54 / 0.2);
@@ -107,4 +105,40 @@
 /* A scene's pause button pauses the whole page (motionPause.ts), these CSS-only loops included. */
 :root[data-motion-paused] .leaf-sway {
   animation-play-state: paused;
+}
+
+/* Home's post wall: the card you point at grows and the rest fade back, so one thing is in focus on a dense page.
+   Keyboard focus gets the same treatment. Touch screens have no pointer to follow, so nothing moves there. */
+.wall-card {
+  transition:
+    scale 300ms ease-out,
+    opacity 300ms ease-out 60ms,
+    box-shadow 300ms ease-out;
+}
+
+.wall:has(a:focus-visible) .wall-card:not(:hover, :has(a:focus-visible)) {
+  opacity: 0.45;
+}
+.wall-card:has(a:focus-visible) {
+  z-index: 10;
+  scale: 1.06;
+  box-shadow: var(--shadow-float);
+}
+
+@media (hover: hover) {
+  .wall:has(.wall-card:hover) .wall-card:not(:hover, :has(a:focus-visible)) {
+    opacity: 0.45;
+  }
+  .wall-card:hover {
+    z-index: 10;
+    scale: 1.06;
+    box-shadow: var(--shadow-float);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-card {
+    transition: none;
+    scale: none !important;
+  }
 }
