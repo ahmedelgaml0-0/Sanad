@@ -61,6 +61,12 @@ export async function addMembership(circleId: Types.ObjectId, userId: Types.Obje
   );
 }
 
+// For a user created a moment ago, who can't be in any circle yet, so plain inserts are safe.
+export async function addFirstMemberships(slugs: readonly CircleSlug[], userId: Types.ObjectId, expiresAt?: Date) {
+  const circles = await Circle.find({ slug: { $in: slugs } }, { _id: 1 }).lean();
+  await Membership.insertMany(circles.map((circle) => ({ circleId: circle._id, userId, ...(expiresAt && { expiresAt }) })));
+}
+
 export async function removeMembership(circleId: Types.ObjectId, userId: Types.ObjectId) {
   await Membership.deleteOne({ circleId, userId });
 }

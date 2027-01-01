@@ -1,5 +1,6 @@
 import { randomInt } from "node:crypto";
 import argon2 from "argon2";
+import { joinDemoCircles } from "../circles/circles.service";
 import type { UserRecord } from "../users/user.model";
 import { defaultAvatarFor, type AvatarKey } from "../users/avatars";
 import * as repo from "./auth.repository";
@@ -67,6 +68,7 @@ export async function startDemo(): Promise<AuthResult> {
     isDemo: true,
     expiresAt: new Date(Date.now() + DEMO_TTL_MS),
   });
+  await joinDemoCircles(user);
   return startSession(user);
 }
 

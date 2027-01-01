@@ -28,6 +28,12 @@
   --color-peach-ink: #6e553f;
   --color-sun: #fdddaf;
 
+  /* Circle cards: one soft colour behind each plant */
+  --color-tint-peach: #f6e6d3;
+  --color-tint-lilac: #ebe4ec;
+  --color-tint-fern: #e6ead6;
+  --color-tint-butter: #f9edc8;
+
   /* Text */
   --color-ink: #5a4636; /* headlines, wordmark: warm brown, not near-black */
   --color-body: #6a5b4e; /* paragraphs */

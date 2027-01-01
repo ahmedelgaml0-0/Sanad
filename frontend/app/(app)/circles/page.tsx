@@ -8,7 +8,7 @@ import { JoinCircleButton } from "@/components/circles/JoinCircleButton";
 import { MemberCount } from "@/components/circles/MemberCount";
 import { avatarSrc } from "@/lib/avatars";
 import { listCircles } from "@/lib/api/circles.server";
-import { circleArt } from "@/lib/circles";
+import { circleArt, circleTint } from "@/lib/circles";
 import { routes } from "@/lib/routes";
 import type { Circle } from "@/types/circle";
 import { PageContainer } from "../_components/PageContainer";
@@ -54,10 +54,10 @@ export default async function CirclesPage() {
         <h2 id="all-title" className="text-2xl font-bold">
           {t("all")}
         </h2>
-        <ul className="grid gap-5 sm:grid-cols-2">
-          {circles.map((circle) => (
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {circles.map((circle, i) => (
             <li key={circle.slug}>
-              <CircleCard circle={circle} />
+              <CircleCard circle={circle} eager={i < 3} />
             </li>
           ))}
         </ul>
@@ -81,15 +81,15 @@ async function YourCircle({ circle }: { circle: Circle }) {
   );
 }
 
-async function CircleCard({ circle }: { circle: Circle }) {
+async function CircleCard({ circle, eager }: { circle: Circle; eager: boolean }) {
   const t = await getTranslations("circles");
   const name = t(`items.${circle.slug}.name`);
 
   return (
     // The whole card is clickable through the title link's ::after; the Join button sits above it (z-10).
     <article className="relative flex h-full flex-col gap-3 rounded-[1.75rem] bg-surface p-3 shadow-card transition-shadow hover:shadow-float">
-      <div className="relative h-28 overflow-hidden rounded-2xl">
-        <Image src={circleArt(circle.slug).banner} alt="" fill sizes="(min-width: 640px) 40vw, 90vw" className="object-cover object-bottom" />
+      <div className={`grid place-items-center rounded-2xl py-4 ${circleTint[circle.slug]}`}>
+        <Image src={circleArt(circle.slug).character} alt="" width={144} height={144} loading={eager ? "eager" : "lazy"} />
       </div>
       <div className="flex flex-1 flex-col gap-1 px-2">
         <h3 className="text-2xl font-bold">

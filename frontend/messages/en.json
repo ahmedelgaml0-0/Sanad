@@ -261,17 +261,12 @@
       "morning": "Good morning, {name}",
       "afternoon": "Good afternoon, {name}",
       "evening": "Good evening, {name}",
-      "subtitle": "What do you need today?",
+      "subtitle": "Here’s what’s worth knowing from your circles.",
       "welcome": "Welcome to Sanad, {name}",
-      "firstVisitSubtitle": "Let’s start with your circle. Read its guide first, join when you’re ready."
+      "firstVisitSubtitle": "Get to know the conditions people often get wrong."
     },
     "hero": {
       "art": "Two friends sitting shoulder to shoulder in a meadow, looking at the sun rising over a misty valley."
-    },
-    "discover": {
-      "title": "Discover circles",
-      "seeAll": "See all",
-      "members": "{count, plural, one {{formatted} member} other {{formatted} members}}"
     },
     "disclaimer": "Peer support, not medical advice.",
     "verifyBanner": {
@@ -336,44 +331,44 @@
         "back": "Back home"
       }
     },
-    "guides": {
-      "title": "Your guides",
-      "readTime": "{minutes} min read",
-      "tip": "{title}:"
+    "meet": {
+      "title": "Meet the circles",
+      "subtitle": "Each one is a condition people often get wrong.",
+      "subtitleFirst": "Each one is a condition people often get wrong. Pick one to start.",
+      "all": "All circles",
+      "joined": "You’re in this circle"
     },
-    "yourCircles": {
-      "title": "Your circles",
-      "guide": "Guide",
-      "posts": "Posts",
-      "soon": "Soon this page will show new questions, the most helpful tips and new research from your circles."
-    },
-    "firstVisit": {
-      "stepsLabel": "How Sanad works",
-      "guideLength": "Guide · {minutes} min read",
-      "readGuide": "Read the guide",
-      "afterJoining": "Once you join, this page shows new questions, the most helpful tips and new research from your circles.",
-      "howTitle": "How Sanad works",
-      "howBody": "Sanad is a place you pass through. Learn what you need, ask when something comes up, then get back to your life. It will be here when you need it again."
+    "feed": {
+      "yours": "From your circles",
+      "all": "From the circles",
+      "subtitle": "Written by the people who run each circle.",
+      "kinds": {
+        "question": "Common question",
+        "fact": "Good to know",
+        "tip": "Tip"
+      },
+      "more": "More in the guide",
+      "caughtUp": "You’re all caught up."
     }
   },
   "circles": {
     "metaTitle": "Circles",
     "title": "Circles",
-    "subtitle": "Find people who know what it’s like.",
+    "subtitle": "Conditions people often get wrong, explained.",
     "yours": "Your circles",
     "all": "All circles",
-    "noneYet": "You haven’t joined a circle yet. Start with one that feels close to you.",
+    "noneYet": "You haven’t joined a circle yet. Start with one you’re curious about.",
     "members": "{count, plural, one {{formatted} member} other {{formatted} members}}",
     "join": "Join",
     "joined": "Joined",
     "joinCircle": "Join circle",
     "joining": "Joining…",
     "joinSanad": "Join Sanad to take part",
-    "joinedToast": "You joined {name}",
-    "leftToast": "You left {name}",
+    "joinedToast": "You joined the {name} circle",
+    "leftToast": "You left the {name} circle",
     "membership": "Membership options for {name}",
     "leave": "Leave circle",
-    "leaveTitle": "Leave {name}?",
+    "leaveTitle": "Leave the {name} circle?",
     "leaveBody": "Your posts stay in the circle.",
     "leaveConfirm": "Leave",
     "leaving": "Leaving…",
@@ -382,24 +377,44 @@
     "about": "About",
     "items": {
       "migraine": {
-        "name": "Living with Migraine",
-        "tagline": "Understand it, share what helps, feel less alone.",
-        "about": "A supportive space for people living with migraine to share experiences, practical ideas and day-to-day life."
+        "name": "Migraine",
+        "tagline": "Not just a headache",
+        "about": "What an attack really does, what can set one off, and what helps between them."
       },
-      "chronic-pain": {
-        "name": "Chronic Pain",
-        "tagline": "Share the everyday things with people who understand.",
-        "about": "A space for people living with long-term pain to talk about the hard days, the good ones, and what helps in between."
+      "adhd": {
+        "name": "ADHD",
+        "tagline": "Not laziness",
+        "about": "How attention works differently, in children and adults, and what makes everyday life easier."
       },
       "chronic-fatigue": {
-        "name": "Chronic Fatigue",
-        "tagline": "Find support, one small step at a time.",
-        "about": "For people living with ME/CFS: pacing, rest, brain fog, and being understood when energy runs low."
+        "name": "Chronic fatigue",
+        "tagline": "Rest doesn’t refill it",
+        "about": "ME/CFS explained: why rest isn’t enough, why the crash comes later, and how to pace yourself."
+      },
+      "piles-fissures": {
+        "name": "Piles and fissures",
+        "tagline": "Common, rarely said",
+        "about": "Two different problems people mix up and rarely mention, what helps, and when to get checked."
+      },
+      "obesity": {
+        "name": "Obesity",
+        "tagline": "Not just willpower",
+        "about": "The part genes, hormones, sleep and medicines play, and what care can look like."
+      },
+      "chronic-pain": {
+        "name": "Chronic pain",
+        "tagline": "An alarm that won’t switch off",
+        "about": "Why pain can stay after the body has healed, and what helps on the hard days and the good ones."
       },
       "crohns-ibd": {
-        "name": "Crohn’s & IBD",
-        "tagline": "Daily life, flare-ups and the calm in between.",
-        "about": "For people living with Crohn’s, colitis and other IBD, sharing both the practical and the personal."
+        "name": "Crohn’s and IBD",
+        "tagline": "Not just a sensitive stomach",
+        "about": "Crohn’s, colitis and other IBD: flare-ups, the calm in between, and daily life around both."
+      },
+      "endometriosis": {
+        "name": "Endometriosis",
+        "tagline": "Not just a bad period",
+        "about": "Why the pain happens, why answers take so long, and how to ask for them."
       }
     },
     "tabs": {
@@ -419,9 +434,7 @@
     },
     "posts": {
       "lockedTitle": "A space for circle members",
-      "lockedBody": "Posts are shared only with members, to keep them safe.",
-      "soonTitle": "No posts yet",
-      "soonBody": "Posts open here very soon. Until then, the guide is here for you."
+      "lockedBody": "Posts are shared only with members, to keep them safe."
     },
     "guide": {
       "welcome": "New here? Start with the guide, about {minutes} minutes.",

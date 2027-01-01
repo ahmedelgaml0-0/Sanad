@@ -10,7 +10,6 @@ import { routes } from "@/lib/routes";
 
 export async function CommunityCard({ slug, illustrationUrl }: { slug: CircleSlug; illustrationUrl: string }) {
   const [t, tc] = await Promise.all([getTranslations("landing.communities"), getTranslations("circles")]);
-  const guide = getGuide(defaultLocale, slug);
   const name = tc(`items.${slug}.name`);
 
   return (
@@ -22,12 +21,10 @@ export async function CommunityCard({ slug, illustrationUrl }: { slug: CircleSlu
         <p className="text-[15px] leading-relaxed">{tc(`items.${slug}.tagline`)}</p>
 
         {/* A real fact about the circle (its guide), where invented member counts used to be. */}
-        {guide && (
-          <p className="flex items-center gap-2 text-sm text-muted">
-            <BookOpen aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {t("guideLength", { minutes: readMinutes(guide) })}
-          </p>
-        )}
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <BookOpen aria-hidden="true" className="size-4" strokeWidth={1.75} />
+          {t("guideLength", { minutes: readMinutes(getGuide(defaultLocale, slug)) })}
+        </p>
 
         {/* The guide is open to everyone, so this works without an account. */}
         <Link

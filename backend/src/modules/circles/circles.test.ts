@@ -2,11 +2,14 @@ import { after, before, beforeEach, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
 import { app } from "../../app";
+import { cookieFrom } from "../../test/cookies";
 import { connectTestDB, disconnectTestDB, resetTestDB } from "../../test/db";
 import { signUpAs } from "../../test/users";
+import { SESSION_COOKIE } from "../auth/auth.tokens";
 import { AVATARS } from "../users/avatars";
+import { User } from "../users/user.model";
 import { Circle } from "./circle.model";
-import { CIRCLE_SLUGS } from "./circles.catalog";
+import { CIRCLE_SLUGS, DEMO_CIRCLES } from "./circles.catalog";
 import { syncCatalog } from "./circles.repository";
 import { Membership } from "./membership.model";
 
@@ -101,15 +104,37 @@ describe("joining and leaving", () => {
 
   test("the count follows memberships even when the database removes them itself (expired demos)", async () => {
     const demo = await api.post("/api/v1/auth/demo");
-    const cookie = demo.headers["set-cookie"] as unknown as string[];
-    await join("migraine", cookie.join("; "));
-
-    const stored = await Membership.findOne().lean();
-    assert.ok(stored?.expiresAt, "a demo's membership expires with the demo");
+    // Not one of the circles a demo starts in, so this membership comes from joining.
+    assert.equal((await join("chronic-pain", cookieFrom(demo, SESSION_COOKIE))).body.circle.memberCount, 1);
+    assert.equal(await Membership.countDocuments({ expiresAt: null }), 0, "a demo's memberships all expire with the demo");
 
     // What the TTL monitor does: a raw delete that no app code sees.
     await Membership.collection.deleteMany({});
-    assert.equal((await show("migraine")).body.circle.memberCount, 0);
+    assert.equal((await show("chronic-pain")).body.circle.memberCount, 0);
+  });
+});
+
+describe("the circles you start in", () => {
+  const joinedBy = async (cookie: string) =>
+    (await list(cookie)).body.circles.filter((c: { joined: boolean }) => c.joined).map((c: { slug: string }) => c.slug);
+
+  test("a demo starts in exactly the demo circles", async () => {
+    const demo = await api.post("/api/v1/auth/demo");
+    assert.deepEqual(await joinedBy(cookieFrom(demo, SESSION_COOKIE)), DEMO_CIRCLES);
+  });
+
+  test("and those memberships end when the demo does", async () => {
+    await api.post("/api/v1/auth/demo");
+    const demo = await User.findOne({ isDemo: true }).lean();
+    const memberships = await Membership.find().lean();
+    assert.equal(memberships.length, DEMO_CIRCLES.length);
+    // A membership without this date would outlive its user and stay in the counts forever.
+    for (const membership of memberships) assert.deepEqual(membership.expiresAt, demo?.expiresAt);
+  });
+
+  test("a real account starts in none: joining a health circle is the person's own choice", async () => {
+    const maya = await signUpAs("Maya");
+    assert.deepEqual(await joinedBy(maya.cookie), []);
   });
 });
 

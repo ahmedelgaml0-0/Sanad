@@ -1,6 +1,8 @@
 import { unauthenticated } from "../auth/auth.errors";
 import { defaultAvatarFor, type AvatarKey } from "../users/avatars";
+import type { UserRecord } from "../users/user.model";
 import type { CircleRecord } from "./circle.model";
+import { DEMO_CIRCLES } from "./circles.catalog";
 import { circleNotFound } from "./circles.errors";
 import * as repo from "./circles.repository";
 
@@ -35,6 +37,11 @@ export async function join(userId: string, slug: string): Promise<CircleSummary>
   // A demo's memberships disappear with the demo account.
   await repo.addMembership(circle._id, user._id, user.isDemo ? (user.expiresAt ?? undefined) : undefined);
   return summarize(circle, userId);
+}
+
+// The memberships carry the demo's own end date, so both disappear together.
+export async function joinDemoCircles(demo: Pick<UserRecord, "_id" | "expiresAt">) {
+  await repo.addFirstMemberships(DEMO_CIRCLES, demo._id, demo.expiresAt ?? undefined);
 }
 
 export async function leave(userId: string, slug: string): Promise<CircleSummary> {

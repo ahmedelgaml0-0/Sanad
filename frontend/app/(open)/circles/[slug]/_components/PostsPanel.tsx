@@ -1,28 +1,37 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BookOpen, Leaf, Lock } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { CirclePostCard } from "@/components/circles/CirclePostCard";
 import { JoinCircleButton } from "@/components/circles/JoinCircleButton";
 import { MemberCount } from "@/components/circles/MemberCount";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
-import { avatarSrc } from "@/lib/avatars";
+import { postsFromCircles } from "@/content/posts";
+import { defaultLocale } from "@/i18n/config";
 import { routes } from "@/lib/routes";
 import type { Circle } from "@/types/circle";
 import type { Viewer } from "./viewer";
 
-// Members: the feed (next feature) with the circle's details beside it. Everyone else: a locked door with a way in.
+// Members: what the circle has published, with its details beside it. Everyone else: a locked door with a way in.
 export async function PostsPanel({ circle, viewer }: { circle: Circle; viewer: Viewer }) {
   if (viewer !== "member") return <PostsLocked circle={circle} viewer={viewer} />;
-  const t = await getTranslations("circles.posts");
+  const t = await getTranslations("circles.tabs");
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="flex flex-col items-center gap-3 px-4 py-12 text-center">
-        <Image src={avatarSrc("sprout")} alt="" width={112} height={112} className="size-28 rounded-full" />
-        <h2 className="text-2xl font-bold">{t("soonTitle")}</h2>
-        <p className="max-w-md text-[17px]">{t("soonBody")}</p>
-      </div>
+      <section aria-labelledby="posts-title" className="min-w-0">
+        {/* The tab already says "Posts" on screen. */}
+        <h2 id="posts-title" className="sr-only">
+          {t("posts")}
+        </h2>
+        <ul className="grid gap-5 sm:grid-flow-dense sm:grid-cols-2">
+          {postsFromCircles(defaultLocale, [circle.slug]).map((post) => (
+            <li key={post.title} className={post.kind === "question" ? "sm:col-span-2" : ""}>
+              <CirclePostCard post={post} />
+            </li>
+          ))}
+        </ul>
+      </section>
       <CircleAside circle={circle} />
     </div>
   );

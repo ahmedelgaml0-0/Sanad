@@ -40,8 +40,8 @@ export default function CirclePage(props: PageProps<"/circles/[slug]">) {
 async function CircleScreen({ params, searchParams }: PageProps<"/circles/[slug]">) {
   const [{ slug }, { tab }] = await Promise.all([params, searchParams]);
   const [circle, user] = await Promise.all([getCircle(slug), getCurrentUser()]);
-  const guide = circle && getGuide(defaultLocale, circle.slug);
-  if (!circle || !guide) notFound();
+  if (!circle) notFound();
+  const guide = getGuide(defaultLocale, circle.slug);
 
   const viewer = viewerOf(user, circle);
   // No tab in the URL: newcomers start with the guide, members with the posts.

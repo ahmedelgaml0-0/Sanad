@@ -39,9 +39,8 @@ export async function AppShell({ user, children }: { user: AuthUser; children: R
       <MobileTabBar />
       <Toaster />
 
-      {/* Decorative sprigs in the bottom corners, behind everything; wide screens only. */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 hidden xl:block">
-        <LeafDecor variant="left" className="bottom-0 start-16 w-36 opacity-50" />
+      {/* A decorative sprig in the corner, only where the margin beside the page is wide enough to hold all of it. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 hidden min-[1400px]:block">
         <LeafDecor variant="right" flip className="end-0 bottom-0 w-40 opacity-50" />
       </div>
     </div>

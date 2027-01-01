@@ -1,24 +1,31 @@
 import type { Locale } from "@/i18n/config";
+import type { CircleSlug } from "@/lib/circles";
+import { adhd } from "./en/adhd";
 import { chronicFatigue } from "./en/chronic-fatigue";
 import { chronicPain } from "./en/chronic-pain";
 import { crohnsIbd } from "./en/crohns-ibd";
+import { endometriosis } from "./en/endometriosis";
 import { migraine } from "./en/migraine";
+import { obesity } from "./en/obesity";
+import { pilesFissures } from "./en/piles-fissures";
 import type { Guide } from "./types";
 
 // One guide per circle per language. Adding Arabic means an "ar" entry here with its own files;
-// Record<Locale, …> makes forgetting one a type error.
-const guides: Record<Locale, Record<string, Guide>> = {
+// the Records make forgetting a language or a circle a type error.
+const guides: Record<Locale, Record<CircleSlug, Guide>> = {
   en: {
     migraine,
-    "chronic-pain": chronicPain,
+    adhd,
     "chronic-fatigue": chronicFatigue,
+    "piles-fissures": pilesFissures,
+    obesity,
+    "chronic-pain": chronicPain,
     "crohns-ibd": crohnsIbd,
+    endometriosis,
   },
 };
 
-export function getGuide(locale: Locale, slug: string): Guide | null {
-  return guides[locale][slug] ?? null;
-}
+export const getGuide = (locale: Locale, slug: CircleSlug): Guide => guides[locale][slug];
 
 const WORDS_PER_MINUTE = 200;
 
