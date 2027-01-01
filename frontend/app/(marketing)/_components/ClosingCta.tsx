@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { TryDemoButton } from "@/components/TryDemoButton";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { routes } from "@/lib/routes";
@@ -25,9 +26,9 @@ export async function ClosingCta() {
               <ButtonLink href={routes.signUp} size="lg">
                 {tc("join")}
               </ButtonLink>
-              <ButtonLink href={routes.demo} variant="secondary" size="lg">
-                {tc("tryDemo")}
-              </ButtonLink>
+              <div className="flex flex-col items-center gap-1.5">
+                <TryDemoButton />
+              </div>
             </div>
           </div>
         </div>

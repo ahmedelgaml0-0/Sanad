@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Sanad",
-    "description": "Understand your chronic condition, learn what works from people living with it, and ask when you need to."
+    "description": "Conditions people often get wrong, explained in plain words, with every source listed."
   },
   "common": {
     "brand": "Sanad",
@@ -20,7 +20,7 @@
     "nav": {
       "label": "Main",
       "circles": "Circles",
-      "posts": "Tips & questions",
+      "posts": "Worth knowing",
       "howItWorks": "How it works",
       "safety": "Safety",
       "openMenu": "Open menu",
@@ -28,61 +28,57 @@
       "memberPrompt": "Already a member? <link>Sign in</link>"
     },
     "hero": {
-      "badge": "Guides and know-how for chronic conditions",
+      "badge": "Conditions people get wrong, explained",
       "title": "Understand it. Live well with it.",
-      "subtitle": "Sanad helps you make sense of your condition, learn what works from people who live with it, and ask when something comes up, so it takes up less of your life.",
+      "subtitle": "Sanad explains the conditions people often get wrong: what they really are, what helps, and what to stop believing. For people living with one, and for everyone around them.",
       "demoHint": "No sign-up, one click",
-      "socialProof": "People sharing what works, every day.",
       "imageAlt": "A woman with her eyes closed, resting peacefully among leaves under a warm sun",
-      "socialProofLabel": "Members of the Sanad community",
-      "readGuide": "Read a guide first, no account needed"
+      "readGuide": "Read a guide first, no account needed",
+      "facts": "{count} conditions explained, every source listed."
     },
     "howItWorks": {
       "title": "Less guessing, more living",
       "understand": {
         "title": "Understand it",
-        "body": "Clear, sourced guides to your condition, in plain words."
+        "body": "A clear guide to each condition in plain words: what it is, how it works and what helps."
       },
-      "learn": {
-        "title": "Learn what works",
-        "body": "Tips, questions and research from people living with it. The most <em>helpful</em> rise to the top."
+      "unlearn": {
+        "title": "Drop the myths",
+        "body": "Every guide takes on what people get wrong, and says what’s true."
       },
-      "ask": {
-        "title": "Ask when you need to",
-        "body": "Each circle has a live help room. Drop in when something comes up, then get back to your life."
+      "daily": {
+        "title": "Learn a little each day",
+        "body": "Join your circles, and home greets you with one question answered and a few things worth knowing."
       }
     },
     "conversations": {
-      "title": "Ask, and someone who’s been there answers.",
-      "subtitle": "Every circle has a live help room for everyday questions, answered by people who live with it.",
-      "imageAlt": "Two cups of tea on a sunlit wooden table beside a window"
+      "title": "For the people beside them, too.",
+      "subtitle": "Someone you care about may be living with one of these. Reading their guide first is worth more than advice.",
+      "imageAlt": "A daisy rests with its eyes closed in a pot by the window, while the tulip beside it holds up a leaf to shade it from the light"
     },
     "communities": {
       "title": "Start with your circle",
-      "subtitle": "Each circle opens with a clear guide to the condition, then the tips and questions of people living with it. The guides are free to read, no account needed.",
-      "guideLength": "Guide · {minutes} min read",
-      "readGuide": "Read the guide",
-      "readGuideLabel": "Read the guide to {name}"
+      "subtitle": "Each plant is a condition. Pick one to open its guide, no account needed."
     },
     "safety": {
       "eyebrow": "Built with care",
       "title": "Trust comes first.",
-      "subtitle": "Sanad is for shared experience and understanding. It never replaces your doctor.",
-      "penName": {
-        "title": "Go by a pen name",
-        "body": "Share without your real identity."
-      },
-      "experience": {
-        "title": "Experience, not prescriptions",
-        "body": "Tips are what worked for someone, never medical advice."
-      },
-      "report": {
-        "title": "Report and block",
-        "body": "Step away from anything that feels wrong."
-      },
+      "subtitle": "Sanad is for understanding. It never replaces your doctor.",
       "sources": {
         "title": "Sources, not rumours",
-        "body": "Guides list every source, and research posts must link theirs."
+        "body": "Every guide lists where its facts come from."
+      },
+      "doctor": {
+        "title": "Understanding, not diagnosis",
+        "body": "Each guide says when it’s time to see a doctor."
+      },
+      "penName": {
+        "title": "Go by a pen name",
+        "body": "You never have to give your real name."
+      },
+      "visibility": {
+        "title": "You choose what shows",
+        "body": "Hide your circles from your profile whenever you like."
       }
     },
     "cta": {
@@ -92,28 +88,18 @@
     "footer": {
       "tagline": "Understand it, and live well with it.",
       "label": "Footer",
-      "about": "About",
-      "guidelines": "Community guidelines",
       "privacy": "Privacy",
       "contact": "Contact",
-      "copyright": "© {year} Sanad. A portfolio project by Ahmed. Not a medical service."
+      "copyright": "© {year} Sanad. A portfolio project by Ahmed. Not a medical service.",
+      "terms": "Terms"
     },
     "posts": {
-      "eyebrow": "From the circles",
-      "title": "What people living with it have learned.",
-      "browseAll": "Explore the circles",
-      "types": {
-        "tip": "Tip",
-        "question": "Question",
-        "research": "Research"
-      },
-      "helpful": "{formatted} found this helpful",
-      "source": "Source: {site}"
+      "title": "Worth knowing, from the circles."
     }
   },
   "auth": {
     "backHome": "Back to home",
-    "footer": "Peer support, not medical advice.",
+    "footer": "For understanding, not medical advice.",
     "imageAlt": "Two friends sitting close on a hillside, one resting her head on the other's shoulder",
     "or": "or",
     "google": "Continue with Google",
@@ -160,12 +146,12 @@
     },
     "signUp": {
       "metaTitle": "Join Sanad",
-      "title": "Join the community",
-      "subtitle": "A place to share, listen, and feel understood.",
+      "title": "Join Sanad",
+      "subtitle": "Pick your circles and learn a little each day.",
       "divider": "or sign up with email",
-      "terms": "By joining, you agree to our <terms>Terms</terms> and <guidelines>Community guidelines</guidelines>.",
-      "submit": "Join the community",
-      "submitting": "Joining…",
+      "terms": "By joining, you agree to our <terms>Terms</terms> and <privacy>Privacy page</privacy>.",
+      "submit": "Create account",
+      "submitting": "Creating your account…",
       "switch": "Already part of Sanad? <link>Sign in</link>"
     },
     "signIn": {
@@ -176,7 +162,7 @@
       "forgot": "Forgot password?",
       "submit": "Sign in",
       "submitting": "Signing in…",
-      "switch": "New to Sanad? <link>Join the community</link>",
+      "switch": "New to Sanad? <link>Create an account</link>",
       "passwordChanged": "Your password was changed. Sign in with your new one."
     },
     "forgotPassword": {
@@ -246,13 +232,9 @@
       "label": "Main",
       "home": "Home",
       "circles": "Circles",
-      "notifications": "Notifications",
-      "saved": "Saved",
       "profile": "Your profile",
-      "settings": "Settings",
       "signOut": "Sign out",
       "signingOut": "Signing out…",
-      "unread": "new activity",
       "profileShort": "Profile"
     },
     "demoBanner": "You're exploring a demo, and it's deleted after 24 hours. <link>Create an account</link> to keep your space.",
@@ -268,7 +250,7 @@
     "hero": {
       "art": "Two friends sitting shoulder to shoulder in a meadow, looking at the sun rising over a misty valley."
     },
-    "disclaimer": "Peer support, not medical advice.",
+    "disclaimer": "For understanding, not medical advice.",
     "verifyBanner": {
       "text": "Confirm your email: we sent a link to <email>{address}</email>.",
       "resend": "Send it again",
@@ -291,12 +273,6 @@
         "emptyOther": "{name} hasn't joined a circle yet.",
         "discover": "Discover circles"
       },
-      "stories": {
-        "own": "Your stories",
-        "other": "Stories by {name}",
-        "emptyOwn": "When you share a story, it will live here.",
-        "emptyOther": "{name} hasn't shared a story yet."
-      },
       "edit": {
         "title": "Edit profile",
         "penName": "Pen name",
@@ -310,6 +286,14 @@
         "removeCondition": "Remove {name}",
         "avatar": "Choose your avatar",
         "avatars": {
+          "calla": "Calla lily, the calm one",
+          "hydrangea": "Hydrangea, the curious one",
+          "wheat": "Wheat, the daydreamer",
+          "peony": "Peony, the warm one",
+          "olive-tree": "Olive tree, the wise one",
+          "acorn": "Acorn, the shy one",
+          "mint": "Mint, the playful one",
+          "thistle": "Thistle, the confident one",
           "sprout": "Sprout",
           "fern": "Fern",
           "lavender": "Lavender",
@@ -331,24 +315,22 @@
         "back": "Back home"
       }
     },
-    "meet": {
-      "title": "Meet the circles",
-      "subtitle": "Each one is a condition people often get wrong.",
-      "subtitleFirst": "Each one is a condition people often get wrong. Pick one to start.",
-      "all": "All circles",
-      "joined": "You’re in this circle"
-    },
     "feed": {
-      "yours": "From your circles",
-      "all": "From the circles",
-      "subtitle": "Written by the people who run each circle.",
+      "title": "From your circles",
+      "titleFirst": "Or start by reading",
       "kinds": {
         "question": "Common question",
+        "myth": "Common myth",
         "fact": "Good to know",
         "tip": "Tip"
       },
+      "quote": "“{text}”",
       "more": "More in the guide",
-      "caughtUp": "You’re all caught up."
+      "caughtUp": "You’re all caught up. <link>See all circles</link>"
+    },
+    "garden": {
+      "title": "Pick one to start",
+      "all": "All circles"
     }
   },
   "circles": {
@@ -363,13 +345,13 @@
     "joined": "Joined",
     "joinCircle": "Join circle",
     "joining": "Joining…",
-    "joinSanad": "Join Sanad to take part",
+    "joinSanad": "Join Sanad",
     "joinedToast": "You joined the {name} circle",
     "leftToast": "You left the {name} circle",
     "membership": "Membership options for {name}",
     "leave": "Leave circle",
     "leaveTitle": "Leave the {name} circle?",
-    "leaveBody": "Your posts stay in the circle.",
+    "leaveBody": "You can join again whenever you like.",
     "leaveConfirm": "Leave",
     "leaving": "Leaving…",
     "cancel": "Cancel",
@@ -420,21 +402,12 @@
     "tabs": {
       "label": "Circle sections",
       "guide": "Guide",
-      "posts": "Posts",
-      "locked": "members only"
+      "posts": "Posts"
     },
     "aside": {
       "aboutTitle": "About this circle",
       "readGuide": "Read the guide",
-      "guidelinesTitle": "Circle guidelines",
-      "kind": "Be kind",
-      "experience": "Share experience, not medical advice",
-      "private": "Please keep what’s shared here private",
       "fromGuide": "From the guide"
-    },
-    "posts": {
-      "lockedTitle": "A space for circle members",
-      "lockedBody": "Posts are shared only with members, to keep them safe."
     },
     "guide": {
       "welcome": "New here? Start with the guide, about {minutes} minutes.",
@@ -456,16 +429,9 @@
       "fact": "Fact",
       "doctorSoon": "Book an appointment if",
       "doctorUrgent": "Don’t wait",
-      "others": "How others handle this",
-      "othersStory": "A member’s story",
-      "othersQuestion": "A question from the circle",
-      "othersTip": "An everyday tip",
-      "othersLockedMember": "Join the circle to read member posts.",
-      "othersLockedVisitor": "Join Sanad to read member posts.",
-      "seeMore": "See more in Posts",
-      "closingTitle": "You’re not alone in this.",
-      "closingBody": "Join the circle to share what helps and ask what you’re wondering.",
-      "closingBodyVisitor": "Join Sanad to find your circle and share your experience."
+      "closingTitle": "Want to keep learning?",
+      "closingBody": "Join the circle, and what it publishes will show up on your home page.",
+      "closingBodyVisitor": "Join Sanad and pick your circles. What they publish will be waiting on your home page."
     },
     "notFound": {
       "title": "We couldn’t find that circle",
@@ -476,6 +442,11 @@
       "signIn": "Sign in",
       "join": "Join Sanad"
     },
-    "disclaimer": "Peer support, not medical advice."
+    "disclaimer": "For understanding, not medical advice."
+  },
+  "legal": {
+    "updated": "Last updated {date}",
+    "contactTitle": "Get in touch",
+    "contact": "Sanad is made by Ahmed Elgaml. You can reach him through <link>ahmedelgaml.com</link>."
   }
 }

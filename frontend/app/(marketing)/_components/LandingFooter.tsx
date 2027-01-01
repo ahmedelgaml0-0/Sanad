@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { routes } from "@/lib/routes";
+import { CONTACT_URL } from "@/lib/site";
 
 // Cached so the static page doesn't need a fresh clock on every request; refreshed daily.
 async function currentYear() {
@@ -17,10 +18,9 @@ export async function LandingFooter() {
   const year = await currentYear();
 
   const links = [
-    { href: routes.about, label: t("about") },
-    { href: routes.guidelines, label: t("guidelines") },
     { href: routes.privacy, label: t("privacy") },
-    { href: routes.contact, label: t("contact") },
+    { href: routes.terms, label: t("terms") },
+    { href: CONTACT_URL, label: t("contact") },
   ];
 
   return (

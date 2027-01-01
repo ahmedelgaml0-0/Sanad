@@ -1,15 +1,15 @@
 import { getTranslations } from "next-intl/server";
-import { BookOpen, Lightbulb, MessagesSquare, type LucideIcon } from "lucide-react";
+import { BookOpen, Lightbulb, Sunrise, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LeafDecor } from "@/components/ui/LeafDecor";
 
-// The order is the journey: understand the condition, learn from others, ask when something comes up.
-type StepKey = "understand" | "learn" | "ask";
+// The order is the journey: understand the condition, drop the myths, then keep learning a little each day.
+type StepKey = "understand" | "unlearn" | "daily";
 
 const steps: { key: StepKey; icon: LucideIcon }[] = [
   { key: "understand", icon: BookOpen },
-  { key: "learn", icon: Lightbulb },
-  { key: "ask", icon: MessagesSquare },
+  { key: "unlearn", icon: Lightbulb },
+  { key: "daily", icon: Sunrise },
 ];
 
 export async function HowItWorks() {
@@ -38,7 +38,7 @@ export async function HowItWorks() {
               </span>
               <div className="flex flex-col gap-1.5">
                 <h3 className="text-lg font-bold">{t(`${key}.title`)}</h3>
-                <p className="leading-relaxed">{t.rich(`${key}.body`, { em: (chunks) => <em>{chunks}</em> })}</p>
+                <p className="leading-relaxed">{t(`${key}.body`)}</p>
               </div>
             </li>
           ))}

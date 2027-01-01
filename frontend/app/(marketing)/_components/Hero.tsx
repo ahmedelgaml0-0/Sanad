@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Sparkles } from "lucide-react";
+import { CircleIcon } from "@/components/circles/CircleIcon";
+import { TryDemoButton } from "@/components/TryDemoButton";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { DirectionalArrow } from "@/components/ui/DirectionalArrow";
-import { Avatar } from "@/components/ui/Avatar";
+import { CIRCLE_SLUGS, type CircleSlug } from "@/lib/circles";
 import { routes } from "@/lib/routes";
 import { LandingHeroScene } from "./scenes/LandingHeroScene";
 
-const socialProofAvatars = [
-  { name: "Maya", src: "/images/landing/avatar-1.webp" },
-  { name: "Omar", src: "/images/landing/avatar-2.webp" },
-  { name: "Lina", src: "/images/landing/avatar-3.webp" },
-];
+const faces: CircleSlug[] = ["migraine", "piles-fissures", "obesity", "crohns-ibd"];
 
 export async function Hero() {
   const t = await getTranslations("landing.hero");
@@ -52,15 +50,7 @@ export async function Hero() {
               {tc("join")}
             </ButtonLink>
             <div className="flex flex-col items-center gap-1.5">
-              <ButtonLink
-                href={routes.demo}
-                variant="secondary"
-                size="lg"
-                className="w-full"
-                aria-describedby="demo-hint"
-              >
-                {tc("tryDemo")}
-              </ButtonLink>
+              <TryDemoButton describedBy="demo-hint" />
               <span id="demo-hint" className="text-xs text-muted">
                 {t("demoHint")}
               </span>
@@ -76,23 +66,14 @@ export async function Hero() {
           </Link>
 
           <div className="flex items-center gap-4">
-            <div
-              className="flex -space-x-3 rtl:space-x-reverse"
-              role="img"
-              aria-label={t("socialProofLabel")}
-            >
-              {socialProofAvatars.map((avatar) => (
-                <Avatar
-                  key={avatar.name}
-                  name={avatar.name}
-                  src={avatar.src}
-                  size={44}
-                  className="ring-2 ring-background"
-                />
+            <div aria-hidden="true" className="flex -space-x-3 rtl:space-x-reverse">
+              {faces.map((slug) => (
+                <CircleIcon key={slug} slug={slug} size={44} className="ring-2 ring-background" />
               ))}
             </div>
             <span aria-hidden="true" className="h-8 w-px bg-border" />
-            <p className="text-sm">{t("socialProof")}</p>
+            {/* A fact, counted from the catalog, so it stays true as circles are added. */}
+            <p className="text-sm">{t("facts", { count: CIRCLE_SLUGS.length })}</p>
           </div>
         </div>
 

@@ -49,7 +49,6 @@ export async function LandingNavbar() {
           <MobileMenu
             links={links}
             join={{ href: routes.signUp, short: tc("joinShort"), full: tc("join") }}
-            demo={{ href: routes.demo, label: tc("tryDemo") }}
             memberPrompt={t.rich("memberPrompt", {
               link: (chunks) => (
                 <Link href={routes.signIn} className="font-semibold text-ink underline underline-offset-4 hover:text-primary-solid">

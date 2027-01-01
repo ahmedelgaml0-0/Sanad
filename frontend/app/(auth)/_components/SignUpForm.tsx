@@ -115,8 +115,8 @@ export function SignUpForm() {
               {chunks}
             </Link>
           ),
-          guidelines: (chunks) => (
-            <Link href={routes.guidelines} className={linkStyles}>
+          privacy: (chunks) => (
+            <Link href={routes.privacy} className={linkStyles}>
               {chunks}
             </Link>
           ),

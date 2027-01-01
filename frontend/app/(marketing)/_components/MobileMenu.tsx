@@ -4,22 +4,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
+import { TryDemoButton } from "@/components/TryDemoButton";
 import { buttonStyles } from "@/components/ui/buttonStyles";
 import leafSprig from "@/public/images/landing/leaf-right.webp";
 
 type MobileMenuProps = {
   links: { href: string; label: string }[];
   join: { href: string; short: string; full: string };
-  demo: { href: string; label: string };
   memberPrompt: ReactNode;
   tagline: string;
   openLabel: string;
   closeLabel: string;
 };
 
-// The only client component on the landing page: it needs state for open/closed.
-// Text arrives already translated from the server navbar, so no translations ship to the browser.
-export function MobileMenu({ links, join, demo, memberPrompt, tagline, openLabel, closeLabel }: MobileMenuProps) {
+// A client component because it needs state for open/closed. Its text arrives already translated from the server navbar.
+export function MobileMenu({ links, join, memberPrompt, tagline, openLabel, closeLabel }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -92,9 +91,7 @@ export function MobileMenu({ links, join, demo, memberPrompt, tagline, openLabel
               <Link href={join.href} onClick={close} className={`${buttonStyles("primary", "lg")} w-full`}>
                 {join.full}
               </Link>
-              <Link href={demo.href} onClick={close} className={`${buttonStyles("secondary", "lg")} w-full`}>
-                {demo.label}
-              </Link>
+              <TryDemoButton />
               <p className="mt-2 text-center text-sm text-body">{memberPrompt}</p>
             </div>
 

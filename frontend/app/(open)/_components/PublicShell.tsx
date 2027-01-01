@@ -6,10 +6,10 @@ import { Toaster } from "@/components/ui/Toaster";
 import { routes } from "@/lib/routes";
 
 // The frame for visitors who aren't signed in: no app navigation, just a way in.
-// returnTo brings them back to the page they were reading after signing in or up.
-export async function PublicShell({ returnTo, children }: { returnTo: string; children: ReactNode }) {
+// returnTo brings them back to the page they were reading after signing in or up; pages like Privacy leave it out.
+export async function PublicShell({ returnTo, children }: { returnTo?: string; children: ReactNode }) {
   const t = await getTranslations("circles.public");
-  const next = `?next=${encodeURIComponent(returnTo)}`;
+  const next = returnTo ? `?next=${encodeURIComponent(returnTo)}` : "";
 
   return (
     <div className="relative isolate flex min-h-screen flex-col">

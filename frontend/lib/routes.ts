@@ -12,19 +12,12 @@ export const routes = {
   choosePenName: "/choose-pen-name",
   // Where people land after signing in (the signed-in app home).
   app: "/home",
-  demo: "/demo",
   circles: "/circles",
   // No tab: the circle picks one (guide for newcomers, posts for members).
   circle: (slug: string, tab?: "guide" | "posts") => `/circles/${slug}${tab ? `?tab=${tab}` : ""}`,
-  notifications: "/notifications",
-  saved: "/saved",
   profile: "/profile",
   // Someone else's profile.
   user: (id: string) => `/u/${id}`,
-  settings: "/settings",
-  about: "/about",
   terms: "/terms",
-  guidelines: "/guidelines",
   privacy: "/privacy",
-  contact: "/contact",
 } as const;

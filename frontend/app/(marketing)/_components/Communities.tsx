@@ -1,16 +1,8 @@
 import { getTranslations } from "next-intl/server";
+import { CircleGarden } from "@/components/circles/CircleGarden";
 import { Container } from "@/components/ui/Container";
 import { LeafDecor } from "@/components/ui/LeafDecor";
-import type { CircleSlug } from "@/lib/circles";
-import { CommunityCard } from "./CommunityCard";
-
-// Real circles, not mock data: names come from messages and read times from the guides themselves.
-// Only the choice of three and their landing illustrations live here.
-const featured: { slug: CircleSlug; illustrationUrl: string }[] = [
-  { slug: "chronic-pain", illustrationUrl: "/images/landing/community-chronic-pain.webp" },
-  { slug: "crohns-ibd", illustrationUrl: "/images/landing/community-crohns.webp" },
-  { slug: "migraine", illustrationUrl: "/images/landing/community-wellbeing.webp" },
-];
+import { CIRCLE_SLUGS } from "@/lib/circles";
 
 export async function Communities() {
   const t = await getTranslations("landing.communities");
@@ -29,13 +21,8 @@ export async function Communities() {
           <p className="text-lg">{t("subtitle")}</p>
         </div>
 
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((circle) => (
-            <li key={circle.slug}>
-              <CommunityCard slug={circle.slug} illustrationUrl={circle.illustrationUrl} />
-            </li>
-          ))}
-        </ul>
+        {/* The guides are open to everyone, so every plant leads somewhere without an account. */}
+        <CircleGarden circles={[...CIRCLE_SLUGS]} className="-mx-5 mt-8 sm:-mx-8 lg:mx-0" />
       </Container>
     </section>
   );
