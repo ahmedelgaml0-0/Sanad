@@ -10,6 +10,7 @@ import { User } from "../users/user.model";
 import { SESSION_COOKIE } from "./auth.tokens";
 import { hashOneTimeToken } from "./oneTimeToken";
 import { PasswordReset } from "./passwordReset.model";
+import { requestPasswordReset } from "./passwordReset.service";
 
 const api = request(app);
 const maya = { penName: "Maya", email: "maya@example.com", password: "a-long-calm-password" };
@@ -19,12 +20,12 @@ let sent: EmailMessage[] = [];
 // Sign-up also sends a verification email now; these tests only look at reset emails.
 const resets = () => sent.filter((m) => m.subject === "Reset your Sanad password");
 
-// The forgot endpoint answers before it works, so tests wait for the email (or for nothing to happen).
-async function waitFor(check: () => boolean, ms = 2000) {
+// The forgot endpoint answers before it works, so tests wait for the email. Tests that expect no email await
+// requestPasswordReset itself: a fixed pause can end before a slow database has answered.
+async function waitFor(check: () => boolean, ms = 10_000) {
   const end = Date.now() + ms;
   while (!check() && Date.now() < end) await new Promise((r) => setTimeout(r, 10));
 }
-const settle = () => new Promise((r) => setTimeout(r, 150));
 
 async function requestLink(email = maya.email): Promise<string> {
   const before = resets().length;
@@ -70,7 +71,7 @@ describe("POST /auth/password/forgot", () => {
     await waitFor(() => resets().length > 0);
     sent = [];
     const unknown = await api.post("/api/v1/auth/password/forgot").send({ email: "nobody@example.com" });
-    await settle();
+    await requestPasswordReset("nobody@example.com");
 
     assert.equal(unknown.status, known.status);
     assert.deepEqual(unknown.body, known.body);
@@ -81,8 +82,7 @@ describe("POST /auth/password/forgot", () => {
     await api.post("/api/v1/auth/sign-up").send(maya);
     const first = await requestLink();
 
-    await api.post("/api/v1/auth/password/forgot").send({ email: maya.email }).expect(204);
-    await settle();
+    await requestPasswordReset(maya.email);
     assert.equal(resets().length, 1, "a second request within a minute sends nothing");
 
     // A minute later, a new request gets a new link and the old one stops working.

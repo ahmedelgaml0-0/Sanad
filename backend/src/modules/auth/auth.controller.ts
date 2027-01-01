@@ -2,6 +2,7 @@ import type { CookieOptions, Request, Response } from "express";
 import { env } from "../../config/env";
 import { AppError } from "../../utils/AppError";
 import { parseInput } from "../../utils/validate";
+import { baseCookieOptions, sessionCookieOptions } from "./auth.cookies";
 import * as authService from "./auth.service";
 import * as googleService from "./google.service";
 import * as emailVerification from "./emailVerification.service";
@@ -17,16 +18,10 @@ import {
   verifyResetTokenSchema,
 } from "./auth.validation";
 
-// httpOnly keeps the token away from page scripts (XSS); lax blocks it on cross-site form posts (CSRF).
-const cookieOptions: CookieOptions = {
-  httpOnly: true,
-  secure: env.NODE_ENV === "production",
-  sameSite: "lax",
-  path: "/",
-};
+const sessionCookie = sessionCookieOptions(env);
 
 // Google-flow cookies are only sent to the Google routes, nowhere else.
-const googleFlowCookie: CookieOptions = { ...cookieOptions, path: "/api/v1/auth/google" };
+const googleFlowCookie: CookieOptions = { ...baseCookieOptions(env), path: "/api/v1/auth/google" };
 
 // Frontend pages the Google flow lands on; must match frontend/lib/routes.ts.
 const clientPaths = { signIn: "/sign-in", choosePenName: "/choose-pen-name", app: "/home" };
@@ -42,7 +37,7 @@ function queryString(value: unknown): string | undefined {
 }
 
 function setSessionCookie(res: Response, result: authService.AuthResult) {
-  res.cookie(SESSION_COOKIE, result.token, { ...cookieOptions, expires: result.expiresAt });
+  res.cookie(SESSION_COOKIE, result.token, { ...sessionCookie, expires: result.expiresAt });
 }
 
 function sendSession(res: Response, status: number, result: authService.AuthResult) {
@@ -73,7 +68,7 @@ export async function me(req: Request, res: Response) {
 
 export async function signOut(req: Request, res: Response) {
   await authService.signOut(req.cookies?.[SESSION_COOKIE]);
-  res.clearCookie(SESSION_COOKIE, cookieOptions);
+  res.clearCookie(SESSION_COOKIE, sessionCookie);
   res.status(204).end();
 }
 
@@ -136,7 +131,7 @@ export async function resetPassword(req: Request, res: Response) {
   const { token, password } = parseInput(resetPasswordSchema, req.body);
   await passwordReset.resetPassword(token, password);
   // Every session was just ended on the server, so this browser's cookie goes too; they sign in with the new password.
-  res.clearCookie(SESSION_COOKIE, cookieOptions);
+  res.clearCookie(SESSION_COOKIE, sessionCookie);
   res.set("Cache-Control", "no-store").status(204).end();
 }
 
