@@ -6,9 +6,9 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { CircleIcon } from "@/components/circles/CircleIcon";
 import { JoinCircleButton } from "@/components/circles/JoinCircleButton";
 import { MemberCount } from "@/components/circles/MemberCount";
-import { avatarSrc } from "@/lib/avatars";
+import { Avatar } from "@/components/ui/Avatar";
 import { listCircles } from "@/lib/api/circles.server";
-import { circleArt, circleTint } from "@/lib/circles";
+import { circleArt, circleTint, showsMembers } from "@/lib/circles";
 import { routes } from "@/lib/routes";
 import type { Circle } from "@/types/circle";
 import { PageContainer } from "../_components/PageContainer";
@@ -44,7 +44,7 @@ export default async function CirclesPage() {
           </ul>
         ) : (
           <p className="flex items-center gap-4 text-[17px]">
-            <Image src={avatarSrc("sprout")} alt="" width={64} height={64} className="size-16 shrink-0 rounded-full" />
+            <Avatar avatar="sprout" size={64} />
             {t("noneYet")}
           </p>
         )}
@@ -75,7 +75,11 @@ async function YourCircle({ circle }: { circle: Circle }) {
       <CircleIcon slug={circle.slug} size={56} />
       <span>
         <span className="block font-bold text-ink">{t(`items.${circle.slug}.name`)}</span>
-        <span className="text-sm text-muted">{t("members", { count: circle.memberCount, formatted: format.number(circle.memberCount) })}</span>
+        <span className="text-sm text-muted">
+          {showsMembers(circle.memberCount)
+            ? t("members", { count: circle.memberCount, formatted: format.number(circle.memberCount) })
+            : t(`items.${circle.slug}.tagline`)}
+        </span>
       </span>
     </Link>
   );

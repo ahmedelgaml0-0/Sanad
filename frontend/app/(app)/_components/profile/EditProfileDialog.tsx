@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { FormAlert } from "@/components/ui/FormAlert";
 import { TextField } from "@/components/ui/TextField";
 import { useUpdateProfile } from "@/hooks/profile/useUpdateProfile";
-import { AVATARS, avatarSrc, type AvatarKey } from "@/lib/avatars";
+import { PLANT_PEOPLE, SPRIGS, type AvatarKey } from "@/lib/avatars";
 import { checkPenName, PEN_NAME_MAX, type AuthErrorKey } from "@/lib/validation/auth";
 import type { OwnProfile } from "@/types/profile";
 
@@ -64,6 +64,18 @@ export function EditProfileDialog({ profile, onClose }: { profile: OwnProfile; o
         : tAuth(`errors.${problem.key}`)
       : null;
 
+  const avatarChoice = (key: AvatarKey, size: number) => (
+    <label key={key} className="flex cursor-pointer justify-center">
+      <input type="radio" name="avatar" value={key} checked={avatar === key} onChange={() => setAvatar(key)} className="peer sr-only" />
+      <Avatar
+        avatar={key}
+        size={size}
+        alt={t(`avatars.${key}`)}
+        className="aspect-square h-auto! max-w-full ring-2 ring-transparent ring-offset-2 ring-offset-surface transition peer-checked:ring-primary-solid peer-focus-visible:ring-primary-solid/50"
+      />
+    </label>
+  );
+
   return (
     <dialog
       ref={dialogRef}
@@ -87,20 +99,12 @@ export function EditProfileDialog({ profile, onClose }: { profile: OwnProfile; o
 
           <fieldset>
             <legend className="mb-3 text-sm font-bold text-ink">{t("avatar")}</legend>
-            <div className="grid grid-cols-4 gap-3">
-              {AVATARS.map((key) => (
-                <label key={key} className="cursor-pointer">
-                  <input type="radio" name="avatar" value={key} checked={avatar === key} onChange={() => setAvatar(key)} className="peer sr-only" />
-                  <Image
-                    src={avatarSrc(key)}
-                    alt={t(`avatars.${key}`)}
-                    width={72}
-                    height={72}
-                    className="mx-auto rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-surface transition peer-checked:ring-primary-solid peer-focus-visible:ring-primary-solid/50"
-                  />
-                </label>
-              ))}
-            </div>
+            <div className="grid grid-cols-4 gap-3">{PLANT_PEOPLE.map((key) => avatarChoice(key, 88))}</div>
+            <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-8">{SPRIGS.map((key) => avatarChoice(key, 44))}</div>
+            {/* The radio already says this to screen readers. */}
+            <p aria-hidden="true" className="mt-3 text-center text-sm text-muted">
+              {t(`avatars.${avatar}`)}
+            </p>
           </fieldset>
 
           <TextField

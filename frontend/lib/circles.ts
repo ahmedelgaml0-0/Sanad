@@ -27,8 +27,12 @@ export const circleTint: Record<CircleSlug, string> = {
   adhd: "bg-tint-fern",
   "chronic-fatigue": "bg-tint-butter",
   "piles-fissures": "bg-tint-peach",
-  obesity: "bg-tint-fern",
-  "chronic-pain": "bg-tint-peach",
+  obesity: "bg-tint-peach",
+  "chronic-pain": "bg-tint-fern",
   "crohns-ibd": "bg-tint-lilac",
   endometriosis: "bg-tint-butter",
 };
+
+// Below this, a member count makes a new circle look empty instead of new.
+const MIN_MEMBERS_SHOWN = 10;
+export const showsMembers = (memberCount: number) => memberCount >= MIN_MEMBERS_SHOWN;

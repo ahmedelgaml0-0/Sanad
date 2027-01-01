@@ -4,7 +4,7 @@ import request from "supertest";
 import { app } from "../../app";
 import { connectTestDB, disconnectTestDB, resetTestDB } from "../../test/db";
 import { signUpAs } from "../../test/users";
-import { AVATARS } from "../users/avatars";
+import { AVATARS, PLANT_PEOPLE } from "../users/avatars";
 import { User } from "../users/user.model";
 
 const api = request(app);
@@ -48,6 +48,17 @@ describe("your own profile", () => {
     const me = (await api.get("/api/v1/auth/me").set("Cookie", maya.cookie)).body.user;
     assert.equal(me.penName, "Maya Rose");
     assert.equal(me.avatar, "fern");
+  });
+
+  test("a chosen plant person is what you and everyone else see", async () => {
+    const maya = await signUpAs("Maya");
+    const omar = await signUpAs("Omar");
+
+    for (const avatar of PLANT_PEOPLE) {
+      assert.equal((await edit(maya.cookie, { avatar })).status, 200, avatar);
+      assert.equal((await mine(maya.cookie)).body.profile.avatar, avatar);
+    }
+    assert.equal((await theirs(omar.cookie, maya.id)).body.profile.avatar, PLANT_PEOPLE.at(-1));
   });
 
   test("refuses bad input and fields the profile form doesn't own, changing nothing", async () => {

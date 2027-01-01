@@ -2,7 +2,7 @@ import { randomInt } from "node:crypto";
 import argon2 from "argon2";
 import { joinDemoCircles } from "../circles/circles.service";
 import type { UserRecord } from "../users/user.model";
-import { defaultAvatarFor, type AvatarKey } from "../users/avatars";
+import { defaultAvatarFor, randomPlantPerson, type AvatarKey } from "../users/avatars";
 import * as repo from "./auth.repository";
 import { invalidCredentials, unauthenticated } from "./auth.errors";
 import { signSessionToken, verifySessionToken, type SessionClaims } from "./auth.tokens";
@@ -65,6 +65,7 @@ export async function signIn(input: SignInInput): Promise<AuthResult> {
 export async function startDemo(): Promise<AuthResult> {
   const user = await repo.createUser({
     penName: `Guest ${randomInt(1000, 10000)}`,
+    avatar: randomPlantPerson(),
     isDemo: true,
     expiresAt: new Date(Date.now() + DEMO_TTL_MS),
   });

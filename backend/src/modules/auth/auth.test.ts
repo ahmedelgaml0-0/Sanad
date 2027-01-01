@@ -4,6 +4,7 @@ import request from "supertest";
 import { app } from "../../app";
 import { cookieFrom } from "../../test/cookies";
 import { connectTestDB, disconnectTestDB, resetTestDB } from "../../test/db";
+import { PLANT_PEOPLE } from "../users/avatars";
 import { User } from "../users/user.model";
 import { Session } from "./session.model";
 import { SESSION_COOKIE } from "./auth.tokens";
@@ -139,6 +140,8 @@ describe("POST /auth/demo", () => {
     for (const res of [first, second]) {
       const me = await api.get("/api/v1/auth/me").set("Cookie", sessionCookie(res));
       assert.equal(me.status, 200);
+      assert.ok(PLANT_PEOPLE.includes(res.body.user.avatar), res.body.user.avatar);
+      assert.equal(me.body.user.avatar, res.body.user.avatar, "picked once, then kept");
     }
   });
 });

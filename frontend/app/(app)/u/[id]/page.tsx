@@ -6,7 +6,6 @@ import { routes } from "@/lib/routes";
 import { PageContainer } from "../../_components/PageContainer";
 import { CirclesCard } from "../../_components/profile/CirclesCard";
 import { ProfileHeader } from "../../_components/profile/ProfileHeader";
-import { StoriesSection } from "../../_components/profile/StoriesSection";
 
 export async function generateMetadata({ params }: PageProps<"/u/[id]">): Promise<Metadata> {
   const profile = await getProfile((await params).id);
@@ -27,7 +26,6 @@ export default async function UserProfilePage({ params }: PageProps<"/u/[id]">) 
       <ProfileHeader profile={profile} />
       {/* null: they chose to keep their circles private, so the card isn't shown at all. */}
       {profile.circles && <CirclesCard circles={profile.circles} name={profile.penName} />}
-      <StoriesSection name={profile.penName} own={false} />
     </PageContainer>
   );
 }

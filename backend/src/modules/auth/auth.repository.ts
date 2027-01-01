@@ -1,4 +1,5 @@
 import { mongo, Types } from "mongoose";
+import type { AvatarKey } from "../users/avatars";
 import { User, type UserRecord } from "../users/user.model";
 import { Session } from "./session.model";
 import { emailTaken } from "./auth.errors";
@@ -9,6 +10,7 @@ type NewUser = {
   passwordHash?: string;
   googleId?: string;
   emailVerifiedAt?: Date;
+  avatar?: AvatarKey;
   isDemo?: boolean;
   expiresAt?: Date;
 };

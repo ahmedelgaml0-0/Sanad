@@ -1,6 +1,5 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/ui/Avatar";
-import { avatarSrc } from "@/lib/avatars";
 import type { OwnProfile, PublicProfile } from "@/types/profile";
 import { EditProfileButton } from "./EditProfileButton";
 
@@ -13,7 +12,7 @@ export async function ProfileHeader({ profile }: { profile: PublicProfile | OwnP
     <section aria-labelledby="profile-name" className="rounded-[1.75rem] bg-surface p-5 shadow-card sm:p-7">
       {/* Phones: avatar and name side by side, bio full width below. Wider: everything beside the avatar. */}
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:items-start sm:gap-x-7">
-        <Avatar name={profile.penName} src={avatarSrc(profile.avatar)} size={76} className="sm:row-span-2 sm:size-32!" />
+        <Avatar avatar={profile.avatar} size={128} className="max-sm:size-19! sm:row-span-2" />
 
         <div className="flex min-w-0 items-start justify-between gap-3">
           <div className="min-w-0">

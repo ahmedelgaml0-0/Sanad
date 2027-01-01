@@ -5,7 +5,7 @@ import { TabLink } from "./TabLink";
 
 const icon = "size-6";
 
-// Phones only: the main destinations sit where thumbs reach. Notifications live in the header; "Ask" joins the centre with posts.
+// Phones only: the main destinations sit where thumbs reach.
 export async function MobileTabBar() {
   const t = await getTranslations("app.nav");
 
