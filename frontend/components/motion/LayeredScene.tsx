@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getMotionPaused, setMotionPaused, useMotionPaused } from "./motionPause";
 import { keyframesFor, layerSizes, originFor, placementFor, type Scene } from "./scene";
+import { useMotionAllowed } from "./useMotionAllowed";
 
 // What each scene file exposes to the page that places it.
 export type SceneProps = { alt: string; className?: string };
@@ -22,15 +23,6 @@ type Props = SceneProps & {
   controlClassName?: string;
 };
 
-const REDUCE = "(prefers-reduced-motion: reduce)";
-const subscribe = (onChange: () => void) => {
-  const media = matchMedia(REDUCE);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-};
-// Reduced motion or Save-Data: the still only, and the layers are never downloaded.
-const motionAllowed = () => !matchMedia(REDUCE).matches && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-
 export function LayeredScene({
   scene,
   alt,
@@ -41,8 +33,7 @@ export function LayeredScene({
   frameClassName = "absolute inset-0",
   controlClassName = "end-3 bottom-3",
 }: Props) {
-  // The server can't know the setting, so it renders the still; the browser adds motion if allowed.
-  const allowed = useSyncExternalStore(subscribe, motionAllowed, () => false);
+  const allowed = useMotionAllowed();
   const [covered, setCovered] = useState(false);
   // Plates have soft see-through edges, so the still must step aside or the edges would show twice.
   const hideStill = allowed && covered && Boolean(scene.plate);

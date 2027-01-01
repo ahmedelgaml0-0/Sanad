@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 // Every number is in the pixels of the original artwork, so it holds at any screen size.
 
 export type Box = [x: number, y: number, w: number, h: number];
-export type Pose = { transform?: string; opacity?: number; filter?: string };
+export type Pose = { transform?: string; opacity?: number; filter?: string; clipPath?: string };
 
 type LayerBase = {
   key: string;
@@ -59,21 +59,21 @@ const envelope = (s: number, duration: number) => ease(s / 0.9) * ease((duration
 
 // The whole run as keyframes, handed to the browser once (Web Animations API).
 // It then runs on the compositor: smooth while React is busy, and no JavaScript per frame.
-export function keyframesFor({ pose }: Pick<SceneLayer, "pose">, durationS: number): Keyframe[] {
-  const steps = Math.round(durationS * STEPS_PER_S);
+export function keyframesFor({ pose }: Pick<SceneLayer, "pose">, durationS: number, stepsPerS = STEPS_PER_S): Keyframe[] {
+  const steps = Math.round(durationS * stepsPerS);
   return Array.from({ length: steps + 1 }, (_, i) => {
-    const s = i / STEPS_PER_S;
+    const s = i / stepsPerS;
     return pose(s, envelope(s, durationS));
   });
 }
 
 // The pivot as a transform-origin inside the cropped layer: it may land outside the box, which CSS allows.
-export function originFor({ box, pivot }: SceneLayer): string | undefined {
+export function originFor({ box, pivot }: Pick<SceneLayer, "box" | "pivot">): string | undefined {
   if (!pivot) return undefined;
   return `${((pivot[0] - box[0]) / box[2]) * 100}% ${((pivot[1] - box[1]) / box[3]) * 100}%`;
 }
 
-export function placementFor({ box }: SceneLayer, frame: Scene["frame"]) {
+export function placementFor({ box }: Pick<SceneLayer, "box">, frame: Scene["frame"]) {
   return {
     left: `${(box[0] / frame.w) * 100}%`,
     top: `${(box[1] / frame.h) * 100}%`,
@@ -84,7 +84,7 @@ export function placementFor({ box }: SceneLayer, frame: Scene["frame"]) {
 
 // A layer is drawn at its share of the frame's width, so the image optimiser can send it that small.
 // "(min-width: 768px) 60vw, 100vw" → "(min-width: 768px) calc(60vw * 0.35), calc(100vw * 0.35)"
-export function layerSizes(frameSizes: string, { box }: SceneLayer, frame: Scene["frame"]) {
+export function layerSizes(frameSizes: string, { box }: Pick<SceneLayer, "box">, frame: Scene["frame"]) {
   const share = (box[2] / frame.w).toFixed(3);
   return frameSizes
     .split(",")
